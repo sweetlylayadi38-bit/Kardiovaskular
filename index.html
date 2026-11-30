@@ -297,6 +297,8 @@
   .peta .cnt{border:1px solid var(--smoke);padding:.1rem .5rem;color:var(--moon)}
   .peta .cnt.zero{color:var(--mist)}
   .peta .kf{color:#9fd3a9}.peta .kf.s{color:#e7a3a3}
+  .peta .k1{font-weight:700;padding:.1rem .5rem;border:1px solid currentColor}.peta .k1.t{color:#4ade80}.peta .k1.f{color:#f87171}
+  .peta .k1n{color:var(--mist);text-transform:none;letter-spacing:0}
   .peta .ps{text-align:justify;hyphens:auto;-webkit-hyphens:auto;font-size:.95rem}
   .peta .pq{padding:0 .8rem .8rem;display:grid;gap:1rem}
   .peta .none{padding:0 1rem 1rem;color:var(--mist);font-size:.88rem;text-align:justify}
@@ -397,7 +399,7 @@
     <details class="group" id="grp-ujian-sumatif-1-formatif">
       <summary class="eyebrow">Ujian Sumatif 1 + Formatif <span class="gchev" aria-hidden="true"></span><span class="ghint">buka</span></summary>
       <h2>Formatif 1 <em>2026</em></h2>
-      <p class="sub">Daftar 100 soal Ujian Formatif 1 Modul Kardiovaskular tahun 2026 sesuai nomornya, semuanya pernyataan Benar/Salah. Di bawah setiap soal formatif tertulis berapa soal Sumatif 1 tahun 2023–2018 yang sama atau satu konsep dengannya. Ketuk satu soal formatif untuk membuka soal-soal sumatifnya dan langsung kerjakan di situ: jawabanmu dikoreksi otomatis dan pembahasannya muncul di bawah soal. Kunci soal formatifnya sendiri belum ada.</p>
+      <p class="sub">Daftar 100 soal Ujian Formatif 1 Modul Kardiovaskular tahun 2026 sesuai nomornya, semuanya pernyataan Benar/Salah. Di bawah setiap soal formatif tertulis berapa soal Sumatif 1 tahun 2023–2018 yang sama atau satu konsep dengannya. Ketuk satu soal formatif untuk membuka soal-soal sumatifnya dan langsung kerjakan di situ: jawabanmu dikoreksi otomatis dan pembahasannya muncul di bawah soal. Kunci tiap soal formatif ditulis di sampingnya: <span style="color:#4ade80;font-weight:700">True</span> berwarna hijau dan <span style="color:#f87171;font-weight:700">False</span> berwarna merah, sesuai kunci di halaman review EMAS.</p>
       <div class="peta-bar"><select id="peta1-flt" aria-label="Saring"><option value="all">Semua soal Formatif 1 2026</option><option value="ada">Formatif 1 2026 yang keluar di sumatif</option><option value="tidak">Formatif 1 2026 yang belum pernah keluar</option></select><span id="peta1-sum" role="status"></span></div>
       <div id="peta-1f" class="peta"></div>
     </details>
@@ -1190,8 +1192,8 @@ if (!('popover' in HTMLElement.prototype)) {
       });
     }));
   }).catch(() => { document.getElementById('peta-2f').innerHTML = '<p class="empty">Daftar gagal dimuat. Coba muat ulang halaman.</p>'; });
-  // Formatif 1 2026 -> soal sumatif yang sama/satu konsep (belum ada kunci formatif)
-  fetch('formatif1.json?v=2').then(r => r.json()).then(F => {
+  // Formatif 1 2026 -> soal sumatif yang sama/satu konsep (kunci formatif: f.k = 'T'/'F')
+  fetch('formatif1.json?v=3').then(r => r.json()).then(F => {
     const box = document.getElementById('peta-1f'), flt = document.getElementById('peta1-flt');
     const tot = F.reduce((a, f) => a + f.m.length, 0), ada = F.filter(f => f.m.length).length;
     const sum = document.getElementById('peta1-sum'), base = `${ada} dari ${F.length} soal formatif 1 2026 keluar di sumatif · total ${tot} soal sumatif`;
@@ -1201,7 +1203,7 @@ if (!('popover' in HTMLElement.prototype)) {
     box.innerHTML = F.map(f => `
       <details data-c="${f.m.length}" data-f="${f.n}">
         <summary>
-          <span class="ph"><b>Formatif 1 2026 no. ${f.n}</b><span>Benar/Salah</span>${f.dup ? `<span>sama dengan no. ${f.dup}</span>` : ''}<span class="cnt ${f.m.length ? '' : 'zero'}">${f.m.length} soal sumatif sama/1 konsep</span><span class="pp"></span></span>
+          <span class="ph"><b>Formatif 1 2026 no. ${f.n}</b><span class="k1 ${f.k === 'T' ? 't' : 'f'}">${f.k === 'T' ? 'True' : 'False'}</span>${f.kn ? `<span class="k1n">(${esc(f.kn)})</span>` : ''}${f.dup ? `<span>sama dengan no. ${f.dup}</span>` : ''}<span class="cnt ${f.m.length ? '' : 'zero'}">${f.m.length} soal sumatif sama/1 konsep</span><span class="pp"></span></span>
           <span class="ps">${esc(f.s)}</span>
         </summary>
         ${f.m.length ? `<div class="pq" data-f="${f.n}"></div>`
