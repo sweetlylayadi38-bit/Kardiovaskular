@@ -1,0 +1,543 @@
+[
+{
+"n": 1,
+"s": "Lidokain hanya efektif pada kasus aritmia supraventrikel",
+"m": [
+{
+"x": "s2-2023",
+"n": 72
+},
+{
+"x": "s2-2020",
+"n": 13
+}
+],
+"k": "F"
+},
+{
+"n": 2,
+"s": "ACE-I dapat digunakan bersamaan dengan ARNI (Sacubitril/Valsartan) untuk menurunkan aktivasi Renin-Angiotensin-Aldosteron secara maksimal",
+"m": [
+{
+"x": "s2-2021",
+"n": 52
+}
+],
+"k": "F"
+},
+{
+"n": 3,
+"s": "Penghambat kanal kalsium seperti nifedipine dan amlodipine dapat memperbaiki gejala angina dengan cara menurunkan resistensi vaskular sistemik dan kebutuhan oksigen jantung",
+"m": [
+{
+"x": "s2-2023",
+"n": 65
+},
+{
+"x": "s2-2021",
+"n": 31
+},
+{
+"x": "s2-2020",
+"n": 5
+},
+{
+"x": "s2-2019",
+"n": 44
+}
+],
+"k": "T"
+},
+{
+"n": 4,
+"s": "Ezetimibe menurunkan LDL kolesterol dengan cara menghambat transporter kolesterol (NPC1L1) di usus halus sehingga menurunkan absorpsi kolesterol",
+"m": [
+{
+"x": "s2-2023",
+"n": 41
+},
+{
+"x": "s2-2022",
+"n": 65
+},
+{
+"x": "s2-2020",
+"n": 3
+},
+{
+"x": "s2-2020",
+"n": 66
+},
+{
+"x": "s2-2019",
+"n": 31
+},
+{
+"x": "s2-2018",
+"n": 1
+}
+],
+"k": "T"
+},
+{
+"n": 5,
+"s": "PCSK9 inhibitor meningkatkan kolesterol LDL dengan meningkatkan degradasi reseptor LDL di sel hati",
+"m": [
+{
+"x": "s2-2022",
+"n": 74
+}
+],
+"k": "F"
+},
+{
+"n": 6,
+"s": "Kalsium antagonis golongan dihidropiridin merupakan obat yang baik untuk mengatasi aritmia.",
+"m": [
+{
+"x": "s2-2023",
+"n": 22
+},
+{
+"x": "s2-2021",
+"n": 19
+},
+{
+"x": "s2-2021",
+"n": 79
+},
+{
+"x": "s2-2020",
+"n": 24
+},
+{
+"x": "s2-2019",
+"n": 57
+}
+],
+"k": "T",
+"kn": "kunci EMAS; secara farmakologi yang antiaritmia adalah CCB non-dihidropiridin"
+},
+{
+"n": 7,
+"s": "SGLT2-inhibitor merupakan obat anti diabetes yang juga diindikasikan untuk sindrom koroner akut.",
+"m": [
+{
+"x": "s2-2023",
+"n": 46
+},
+{
+"x": "s2-2023",
+"n": 74
+}
+],
+"k": "F"
+},
+{
+"n": 8,
+"s": "Penggunaan jangka panjang nitrat tidak menyebabkan toleransi farmakologi, sehingga penggunaannya secara terus-menerus direkomendasikan",
+"m": [
+{
+"x": "s2-2023",
+"n": 15
+}
+],
+"k": "F"
+},
+{
+"n": 9,
+"s": "ACE inhibitor memberikan manfaat pada sistem kardiovaskular pada pasien dengan CAD, terutama dengan komorbid hipertensi, DM, CKD atau disfungsi ventrikel kiri",
+"m": [
+{
+"x": "s2-2023",
+"n": 49
+},
+{
+"x": "s2-2019",
+"n": 80
+},
+{
+"x": "s2-2018",
+"n": 16
+}
+],
+"k": "T"
+},
+{
+"n": 10,
+"s": "Penghambat reseptor beta memperbaiki suplai oksigen di otot jantung dengan cara meningkatkan denyut jantung dan kontraksi miokard, sehingga meningkatkan aliran darah di otot jantung",
+"m": [
+{
+"x": "s2-2022",
+"n": 15
+},
+{
+"x": "s2-2021",
+"n": 39
+},
+{
+"x": "s2-2021",
+"n": 47
+},
+{
+"x": "s2-2020",
+"n": 29
+},
+{
+"x": "s2-2019",
+"n": 24
+},
+{
+"x": "s2-2019",
+"n": 64
+},
+{
+"x": "s2-2018",
+"n": 18
+},
+{
+"x": "s2-2018",
+"n": 23
+},
+{
+"x": "s2-2018",
+"n": 58
+}
+],
+"k": "F"
+},
+{
+"n": 11,
+"s": "Tujuan utama penggunaan spironolakton pada gagal jantung adalah untuk menurunkan preload.",
+"m": [
+{
+"x": "s2-2023",
+"n": 17
+},
+{
+"x": "s2-2022",
+"n": 27
+},
+{
+"x": "s2-2019",
+"n": 22
+},
+{
+"x": "s2-2018",
+"n": 21
+}
+],
+"k": "F"
+},
+{
+"n": 12,
+"s": "Beta blocker dikontraindikasikan pada gagal jantung",
+"m": [
+{
+"x": "s2-2023",
+"n": 64
+},
+{
+"x": "s2-2022",
+"n": 29
+},
+{
+"x": "s2-2019",
+"n": 32
+},
+{
+"x": "s2-2018",
+"n": 38
+},
+{
+"x": "s2-2018",
+"n": 49
+},
+{
+"x": "s2-2018",
+"n": 53
+}
+],
+"k": "F"
+},
+{
+"n": 13,
+"s": "Mekanisme kerja digoksin pada fibrilasi atrium adalah dengan menekan fungsi nodus SA.",
+"m": [
+{
+"x": "s2-2022",
+"n": 79
+},
+{
+"x": "s2-2021",
+"n": 23
+},
+{
+"x": "s2-2020",
+"n": 19
+},
+{
+"x": "s2-2019",
+"n": 74
+},
+{
+"x": "s2-2018",
+"n": 36
+}
+],
+"k": "F"
+},
+{
+"n": 14,
+"s": "Nitrogliserin sublingual mengurangi gejala angina dengan cara meningkatkan regangan vena, menurunkan preload dan menurunkan kebutuhan oksigen jantung",
+"m": [
+{
+"x": "s2-2023",
+"n": 19
+},
+{
+"x": "s2-2023",
+"n": 47
+},
+{
+"x": "s2-2022",
+"n": 13
+},
+{
+"x": "s2-2022",
+"n": 14
+},
+{
+"x": "s2-2022",
+"n": 63
+},
+{
+"x": "s2-2022",
+"n": 66
+},
+{
+"x": "s2-2021",
+"n": 77
+},
+{
+"x": "s2-2019",
+"n": 52
+}
+],
+"k": "T"
+},
+{
+"n": 15,
+"s": "Calcium Channel Blocker non dihydropyridine merupakan obat anti aritmia yang dapat digunakan untuk pengobatan hipertensi dan gagal jantung",
+"m": [
+{
+"x": "s2-2023",
+"n": 22
+},
+{
+"x": "s2-2023",
+"n": 36
+},
+{
+"x": "s2-2023",
+"n": 64
+},
+{
+"x": "s2-2021",
+"n": 69
+}
+],
+"k": "F"
+},
+{
+"n": 16,
+"s": "Ivabradine menurunkan denyut jantung dengan cara menghambat secara selektif If current pada SA node tanpa secara langsung menurunkan kontraktilitas miokard",
+"m": [
+{
+"x": "s1-2020",
+"n": 31
+},
+{
+"x": "s1-2020",
+"n": 71
+},
+{
+"x": "s1-2019",
+"n": 56
+}
+],
+"k": "T"
+},
+{
+"n": 17,
+"s": "ACE-I atau ARB atau ARNI dapat dipakai sebagai pengobatan jangka panjang untuk mencegah cardiac remodeling",
+"m": [
+{
+"x": "s2-2023",
+"n": 57
+},
+{
+"x": "s2-2022",
+"n": 80
+},
+{
+"x": "s2-2018",
+"n": 16
+}
+],
+"k": "T"
+},
+{
+"n": 18,
+"s": "One of the side effects of amiodarone is thyroid dysfunction.",
+"m": [
+{
+"x": "s2-2023",
+"n": 31
+},
+{
+"x": "s2-2020",
+"n": 23
+},
+{
+"x": "s2-2018",
+"n": 41
+}
+],
+"k": "T"
+},
+{
+"n": 19,
+"s": "Amiodaron merupakan obat anti aritmia yang memiliki waktu paruh singkat, sehingga perlu diberikan 2 atau 3 kali sehari",
+"m": [
+{
+"x": "s2-2023",
+"n": 71
+},
+{
+"x": "s2-2022",
+"n": 78
+},
+{
+"x": "s2-2021",
+"n": 4
+},
+{
+"x": "s2-2021",
+"n": 38
+},
+{
+"x": "s2-2018",
+"n": 41
+}
+],
+"k": "F"
+},
+{
+"n": 20,
+"s": "Statin menurunkan LDL dengan cara menghambat enzim HMG-CoA reductase, meningkatkan ekspresi reseptor LDL di hepar, dan meningkatkan klirens LDL dari sirkulasi",
+"m": [
+{
+"x": "s1-2023",
+"n": 42
+},
+{
+"x": "s1-2021",
+"n": 46
+},
+{
+"x": "s2-2022",
+"n": 30
+},
+{
+"x": "s2-2022",
+"n": 34
+}
+],
+"k": "T"
+},
+{
+"n": 21,
+"s": "Quinidine dapat bekerja sebagai anti aritmia spektrum luas dalam mengatasi aritmia supraventrikel dan aritmia ventrikel.",
+"m": [
+{
+"x": "s2-2023",
+"n": 72
+},
+{
+"x": "s2-2018",
+"n": 41
+}
+],
+"k": "T"
+},
+{
+"n": 22,
+"s": "Beta-blocker digunakan untuk meningkatkan cardiac output pada gagal jantung.",
+"m": [
+{
+"x": "s2-2019",
+"n": 32
+},
+{
+"x": "s2-2018",
+"n": 38
+},
+{
+"x": "s2-2018",
+"n": 49
+},
+{
+"x": "s2-2018",
+"n": 53
+}
+],
+"k": "F"
+},
+{
+"n": 23,
+"s": "Penghambat SGLT2 digunakan sebagai terapi gagal jantung karena meningkatkan curah jantung",
+"m": [
+{
+"x": "s2-2021",
+"n": 20
+},
+{
+"x": "s2-2021",
+"n": 40
+}
+],
+"k": "F"
+},
+{
+"n": 24,
+"s": "Isosorbid mononitrat digunakan untuk pencegahan angina jangka panjang karena menyebabkan venodilatasi dan penurunan preload",
+"m": [
+{
+"x": "s2-2023",
+"n": 19
+},
+{
+"x": "s2-2022",
+"n": 13
+},
+{
+"x": "s2-2022",
+"n": 49
+},
+{
+"x": "s2-2020",
+"n": 48
+},
+{
+"x": "s2-2019",
+"n": 73
+},
+{
+"x": "s2-2018",
+"n": 18
+}
+],
+"k": "T"
+}
+]

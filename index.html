@@ -402,6 +402,10 @@
       <p class="sub">Daftar 100 soal Ujian Formatif 1 Modul Kardiovaskular tahun 2026 sesuai nomornya, semuanya pernyataan Benar/Salah. Di bawah setiap soal formatif tertulis berapa soal Sumatif 1 tahun 2023–2018 yang sama atau satu konsep dengannya. Ketuk satu soal formatif untuk membuka soal-soal sumatifnya dan langsung kerjakan di situ: jawabanmu dikoreksi otomatis dan pembahasannya muncul di bawah soal. Kunci tiap soal formatif ditulis di sampingnya: <span style="color:#4ade80;font-weight:700">True</span> berwarna hijau dan <span style="color:#f87171;font-weight:700">False</span> berwarna merah, sesuai kunci di halaman review EMAS.</p>
       <div class="peta-bar"><select id="peta1-flt" aria-label="Saring"><option value="all">Semua soal Formatif 1 2026</option><option value="ada">Formatif 1 2026 yang keluar di sumatif</option><option value="tidak">Formatif 1 2026 yang belum pernah keluar</option></select><span id="peta1-sum" role="status"></span></div>
       <div id="peta-1f" class="peta"></div>
+      <h2>Formatif Farmako <em>2026</em></h2>
+      <p class="sub">Daftar 24 soal Ujian Formatif 1 Farmako (opsional) Modul Kardiovaskular tahun 2026 sesuai nomornya, semuanya pernyataan Benar/Salah. Di bawah setiap soal tertulis berapa soal sumatif tahun 2023–2018 yang sama atau satu konsep dengannya; karena materinya farmakologi, sebagian besar berasal dari Sumatif 2. Ketuk satu soal formatif untuk membuka soal-soal sumatifnya dan langsung kerjakan di situ. Kunci tiap soal ditulis di sampingnya: <span style="color:#4ade80;font-weight:700">True</span> berwarna hijau dan <span style="color:#f87171;font-weight:700">False</span> berwarna merah, sesuai kunci di halaman review EMAS.</p>
+      <div class="peta-bar"><select id="petaff-flt" aria-label="Saring"><option value="all">Semua soal Formatif Farmako 2026</option><option value="ada">Formatif Farmako 2026 yang keluar di sumatif</option><option value="tidak">Formatif Farmako 2026 yang belum pernah keluar</option></select><span id="petaff-sum" role="status"></span></div>
+      <div id="peta-ff" class="peta"></div>
     </details>
   </section>
   <section class="page" id="p-sumatif-2">
@@ -1193,17 +1197,17 @@ if (!('popover' in HTMLElement.prototype)) {
     }));
   }).catch(() => { document.getElementById('peta-2f').innerHTML = '<p class="empty">Daftar gagal dimuat. Coba muat ulang halaman.</p>'; });
   // Formatif 1 2026 -> soal sumatif yang sama/satu konsep (kunci formatif: f.k = 'T'/'F')
-  fetch('formatif1.json?v=3').then(r => r.json()).then(F => {
-    const box = document.getElementById('peta-1f'), flt = document.getElementById('peta1-flt');
+  const petaF = (file, boxId, fltId, sumId, nm) => fetch(file).then(r => r.json()).then(F => {
+    const box = document.getElementById(boxId), flt = document.getElementById(fltId);
     const tot = F.reduce((a, f) => a + f.m.length, 0), ada = F.filter(f => f.m.length).length;
-    const sum = document.getElementById('peta1-sum'), base = `${ada} dari ${F.length} soal formatif 1 2026 keluar di sumatif · total ${tot} soal sumatif`;
+    const sum = document.getElementById(sumId), base = `${ada} dari ${F.length} soal ${nm.toLowerCase()} keluar di sumatif · total ${tot} soal sumatif`;
     sum.textContent = base;
-    petaReset(box, flt.parentElement, F, f => f.m.map(m => [m.x, m.n]), 'Formatif 1 2026');
+    petaReset(box, flt.parentElement, F, f => f.m.map(m => [m.x, m.n]), nm);
     const lbl = id => `Sumatif ${id[1]} ${id.slice(3)}`;
     box.innerHTML = F.map(f => `
       <details data-c="${f.m.length}" data-f="${f.n}">
         <summary>
-          <span class="ph"><b>Formatif 1 2026 no. ${f.n}</b><span class="k1 ${f.k === 'T' ? 't' : 'f'}">${f.k === 'T' ? 'True' : 'False'}</span>${f.kn ? `<span class="k1n">(${esc(f.kn)})</span>` : ''}${f.dup ? `<span>sama dengan no. ${f.dup}</span>` : ''}<span class="cnt ${f.m.length ? '' : 'zero'}">${f.m.length} soal sumatif sama/1 konsep</span><span class="pp"></span></span>
+          <span class="ph"><b>${nm} no. ${f.n}</b><span class="k1 ${f.k === 'T' ? 't' : 'f'}">${f.k === 'T' ? 'True' : 'False'}</span>${f.kn ? `<span class="k1n">(${esc(f.kn)})</span>` : ''}${f.dup ? `<span>sama dengan no. ${f.dup}</span>` : ''}<span class="cnt ${f.m.length ? '' : 'zero'}">${f.m.length} soal sumatif sama/1 konsep</span><span class="pp"></span></span>
           <span class="ps">${esc(f.s)}</span>
         </summary>
         ${f.m.length ? `<div class="pq" data-f="${f.n}"></div>`
@@ -1240,7 +1244,9 @@ if (!('popover' in HTMLElement.prototype)) {
         art.querySelector('.peek').addEventListener('click', () => pick('peek'));
       });
     }));
-  }).catch(() => { document.getElementById('peta-1f').innerHTML = '<p class="empty">Daftar gagal dimuat. Coba muat ulang halaman.</p>'; });
+  }).catch(() => { document.getElementById(boxId).innerHTML = '<p class="empty">Daftar gagal dimuat. Coba muat ulang halaman.</p>'; });
+  petaF('formatif1.json?v=3', 'peta-1f', 'peta1-flt', 'peta1-sum', 'Formatif 1 2026');
+  petaF('formatif-farmako.json?v=1', 'peta-ff', 'petaff-flt', 'petaff-sum', 'Formatif Farmako 2026');
   window.addEventListener('hashchange', show);
   // Skip link: pindahkan fokus tanpa mengubah hash (hash dipakai sebagai router halaman)
   document.querySelector('.skip').addEventListener('click', e => { e.preventDefault(); pageTitle.focus(); });
