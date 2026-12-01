@@ -252,6 +252,9 @@
   .set-reset{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;margin:1rem 0}
   .set-reset button{background:none;border:1px solid var(--smoke);color:var(--moon);padding:.55rem .9rem;font:inherit;font-size:.82rem;letter-spacing:.06em;cursor:pointer}
   .set-reset button:hover{border-color:#d7837b;color:#f0aaa3}
+  .set-reset .open-all{border-color:var(--moon)}
+  .set-reset .open-all:hover{border-color:var(--moon);color:#fff;background:rgba(255,255,255,.06)}
+  .set-reset .open-all[aria-pressed="true"]{background:var(--moon);color:#0d0d0e}
   .q .peek{margin-top:.7rem;min-height:24px;background:none;border:none;color:var(--mist);font:inherit;font-size:.8rem;letter-spacing:.06em;text-decoration:underline;cursor:pointer;padding:0}
   .peta-bar{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;margin:1rem 0;color:var(--mist);font-size:.85rem}
   /* panel progres & reset soal formatif */
@@ -818,8 +821,13 @@ if (!('popover' in HTMLElement.prototype)) {
         <div class="acc-body"></div>
       </details>`).join('');
     list.forEach(x => { x._set = set; EXAMS.push(x); updateMeta(x); });
-    box.insertAdjacentHTML('beforebegin', `<div class="set-reset"><button type="button">Reset semua soal ${esc(set.code)}</button></div>`);
-    box.previousElementSibling.querySelector('button').addEventListener('click', async () => {
+    box.insertAdjacentHTML('beforebegin', `<div class="set-reset"><button type="button" class="open-all" aria-pressed="false">Buka semua soal</button><button type="button" class="reset-all">Reset semua soal ${esc(set.code)}</button></div>`);
+    // buka/tutup semua tahun sekaligus; soal tetap tampil tanpa jawaban sampai diketuk
+    const openAll = box.previousElementSibling.querySelector('.open-all'), accs = [...box.querySelectorAll(':scope > details.acc')];
+    const syncAll = () => { const on = accs.every(d => d.open); openAll.setAttribute('aria-pressed', on); openAll.textContent = on ? 'Tutup semua soal' : 'Buka semua soal'; };
+    openAll.addEventListener('click', () => { const on = openAll.getAttribute('aria-pressed') !== 'true'; accs.forEach(d => { d.open = on; }); syncAll(); say(on ? 'Semua soal ' + set.code + ' dibuka' : 'Semua soal ' + set.code + ' ditutup'); });
+    accs.forEach(d => d.addEventListener('toggle', syncAll));
+    box.previousElementSibling.querySelector('.reset-all').addEventListener('click', async () => {
       if (!await ask(`Semua jawabanmu di ${set.code} (${list.map(x => x.year).join(', ')}) akan dihapus dari perangkat ini.`)) return;
       list.forEach(x => { store.set('lm-' + x.id, {}); store.set('lm-' + x.id + '-txt', {}); x.q.forEach(q => repaintQ(x, q.n)); updateMeta(x); });
       document.querySelectorAll('.acc-body .flt').forEach(f => f.dispatchEvent(new Event('change')));
