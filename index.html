@@ -255,6 +255,9 @@
   .set-reset .open-all{border-color:var(--moon)}
   .set-reset .open-all:hover{border-color:var(--moon);color:#fff;background:rgba(255,255,255,.06)}
   .set-reset .open-all[aria-pressed="true"]{background:var(--moon);color:#0d0d0e}
+  .peta-bar .open-all{background:none;border:1px solid var(--moon);color:var(--moon);padding:.55rem .9rem;font:inherit;font-size:.82rem;letter-spacing:.06em;cursor:pointer;min-height:44px}
+  .peta-bar .open-all:hover{background:rgba(255,255,255,.06);color:#fff}
+  .peta-bar .open-all[aria-pressed="true"]{background:var(--moon);color:#0d0d0e}
   .q .peek{margin-top:.7rem;min-height:24px;background:none;border:none;color:var(--mist);font:inherit;font-size:.8rem;letter-spacing:.06em;text-decoration:underline;cursor:pointer;padding:0}
   .peta-bar{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;margin:1rem 0;color:var(--mist);font-size:.85rem}
   /* panel progres & reset soal formatif */
@@ -926,6 +929,15 @@ if (!('popover' in HTMLElement.prototype)) {
       document.querySelectorAll('.acc-body .flt').forEach(f => f.dispatchEvent(new Event('change')));
     });
   }
+  // tombol buka/tutup semua soal formatif (yang sedang tampil sesuai saringan); jawaban tetap tersembunyi sampai diketuk
+  function petaOpenAll(box, bar, name){
+    bar.insertAdjacentHTML('beforeend', '<button type="button" class="open-all" aria-pressed="false">Buka semua soal</button>');
+    const btn = bar.querySelector('.open-all'), dets = () => [...box.querySelectorAll(':scope > details')].filter(d => !d.hidden);
+    const sync = () => { const v = dets(), on = v.length > 0 && v.every(d => d.open); btn.setAttribute('aria-pressed', on); btn.textContent = on ? 'Tutup semua soal' : 'Buka semua soal'; };
+    btn.addEventListener('click', () => { const on = btn.getAttribute('aria-pressed') !== 'true'; dets().forEach(d => { d.open = on; }); sync(); say((on ? 'Semua soal ' : 'Semua soal ditutup: ') + name + (on ? ' dibuka' : '')); });
+    box.querySelectorAll(':scope > details').forEach(d => d.addEventListener('toggle', sync));
+    bar.querySelector('select').addEventListener('change', sync);
+  }
   function petaReset(box, bar, all, pairsOf, name){
     const panel = document.createElement('div'); panel.className = 'pprog';
     panel.innerHTML = `<div class="pt"><h3>Progres latihan ${name}</h3><span class="pct">0%<small>terjawab</small></span></div>
@@ -1172,6 +1184,7 @@ if (!('popover' in HTMLElement.prototype)) {
         ${f.m.length ? `<div class="pq" data-f="${f.n}"></div>`
           : `<p class="none">Belum ada soal Sumatif 2 tahun 2018–2023 yang sama atau satu konsep.</p>`}
       </details>`).join('');
+    petaOpenAll(box, flt.parentElement, 'Formatif 2023');
     flt.addEventListener('change', () => {
       let n = 0;
       box.querySelectorAll('details').forEach(d => {
@@ -1221,6 +1234,7 @@ if (!('popover' in HTMLElement.prototype)) {
         ${f.m.length ? `<div class="pq" data-f="${f.n}"></div>`
           : `<p class="none">Belum ada soal sumatif tahun 2018–2023 yang sama atau satu konsep.</p>`}
       </details>`).join('');
+    petaOpenAll(box, flt.parentElement, nm);
     flt.addEventListener('change', () => {
       let n = 0;
       box.querySelectorAll('details').forEach(d => {
