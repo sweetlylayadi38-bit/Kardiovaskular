@@ -260,6 +260,9 @@
   .peta-bar .open-all[aria-pressed="true"]{background:var(--moon);color:#0d0d0e}
   .q .peek{margin-top:.7rem;min-height:24px;background:none;border:none;color:var(--mist);font:inherit;font-size:.8rem;letter-spacing:.06em;text-decoration:underline;cursor:pointer;padding:0}
   .peta-bar{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;margin:1rem 0;color:var(--mist);font-size:.85rem}
+  .latihan-go{margin:1rem 0 1.4rem}
+  .latihan-go a{display:inline-flex;align-items:center;min-height:44px;padding:.6rem 1.1rem;background:var(--moon);color:var(--ink);text-decoration:none;font-weight:600;letter-spacing:.02em}
+  .latihan-go a:hover{background:#fff}
   /* panel progres & reset soal formatif */
   .pprog{border:1px solid var(--smoke);background:linear-gradient(180deg,rgba(30,30,34,.92),rgba(20,20,23,.92));padding:1rem 1.1rem;margin:0 0 1rem;display:grid;gap:.7rem}
   .pprog .pt{display:flex;flex-wrap:wrap;align-items:baseline;gap:.4rem 1rem;justify-content:space-between}
@@ -426,12 +429,14 @@
       <summary class="eyebrow">Ujian Sumatif 2 <span class="gchev" aria-hidden="true"></span><span class="ghint">buka</span></summary>
       <h2>Soal <em>Sumatif 2</em></h2>
       <p class="sub">Soal sumatif 2 Modul Kardiovaskular tahun 2018 sampai 2023. Ketuk satu pilihan: jawabanmu langsung dikoreksi (hijau benar, merah salah) dan pembahasannya muncul bersama slide kuliah K9–K19 yang mendukung. Skor tersimpan di perangkat ini.</p>
+      <p class="latihan-go"><a href="latihan.html">Mode latihan berwaktu · 30 menit →</a></p>
       <div class="acc-list" id="exam-list-2"></div>
     </details>
     <details class="group" id="grp-ujian-sumatif-2-formatif">
       <summary class="eyebrow">Ujian Sumatif 2 + Formatif <span class="gchev" aria-hidden="true"></span><span class="ghint">buka</span></summary>
       <h2>Formatif 2023 &amp; <em>soal sumatif sekonsep</em></h2>
       <p class="sub">Daftar 85 soal formatif Sumatif 2 tahun 2023 sesuai nomornya. Di bawah setiap soal formatif tertulis berapa soal Sumatif 2 (2023–2018) yang sama atau satu konsep dengannya, beserta soal-soalnya. Ketuk satu soal formatif untuk membuka soal-soal sumatifnya dan langsung kerjakan di situ: jawabanmu dikoreksi otomatis dan pembahasannya muncul di bawah soal.</p>
+      <p class="latihan-go"><a href="latihan.html">Mode latihan berwaktu · 30 menit →</a></p>
       <div class="peta-bar"><select id="peta-flt" aria-label="Saring"><option value="all">Semua soal Formatif 2023</option><option value="ada">Formatif 2023 yang keluar di sumatif</option><option value="tidak">Formatif 2023 yang belum pernah keluar</option></select><span id="peta-sum" role="status"></span></div>
       <div id="peta-2f" class="peta"></div>
     </details>
