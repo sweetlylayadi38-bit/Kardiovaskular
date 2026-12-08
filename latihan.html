@@ -4,8 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="dark">
-<title>Latihan Sumatif 2</title>
-<meta name="claude:search" content="Mode latihan ujian berwaktu 30 menit untuk soal Sumatif 2 Modul Kardiovaskular tahun 2018–2023 dan pernyataan Benar/Salah Formatif 2023. Pengguna memilih sumber, tahun dan jumlah soal, mengerjakan dengan timer hitung mundur, lalu melihat skor dan pembahasan. Bertema gelap seperti langit malam, mirip simulasi CBT atau try out.">
+<meta name="theme-color" content="#0d0d0e">
+<title>Latihan Berwaktu · Langit Malam</title>
+<meta name="claude:search" content="Mode latihan ujian berwaktu untuk Modul Kardiovaskular: soal Ujian Sumatif 2 dan Formatif 2023, latihan spot Anatomi, dan Sitasi Integrasi 2018–2023. Pengguna memilih modul, filter, jumlah soal dan waktu (default 30 menit), mengerjakan dengan timer hitung mundur, lalu melihat skor dan pembahasan. Bertema gelap seperti langit malam, mirip simulasi CBT atau try out.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Karla:wght@300;400;600&display=swap" rel="stylesheet">
@@ -14,16 +15,16 @@
    IDEA: lembar jawab CBT dengan jam dinding besar yang terus berjalan.
    PICTURE: angka timer besar + garis waktu yang menipis; kartu soal sebagai pusat.
    COLOUR and TYPE: tinta #0d0d0e, bulan #ecebe4, hijau/merah hanya untuk koreksi; Cormorant Garamond + Karla.
-   LAYOUT: satu kolom 760px, bilah timer lengket di atas, grid nomor soal di bawah. */
+   LAYOUT: satu kolom 780px, bilah timer lengket di atas, grid nomor soal di bawah. */
 :root{color-scheme:dark;--ink:#0d0d0e;--ash:#17171a;--smoke:#2a2a2d;--field:#6a6a70;--mist:#a3a3a9;--moon:#ecebe4;--ok:#4ade80;--no:#f87171;--warn:#f5c26b;--serif:'Cormorant Garamond',Georgia,serif;--sans:'Karla',system-ui,sans-serif}
 *{box-sizing:border-box;min-width:0;margin:0;padding:0}
 body{background:var(--ink);color:var(--moon);font:300 17px/1.6 var(--sans);min-height:100vh;overflow-x:clip;background-image:radial-gradient(ellipse at 80% -10%,rgba(236,235,228,.07),transparent 55%)}
-button,select,input{font:inherit;color:inherit}
-:where(button,select,input,summary,[tabindex]):focus-visible{outline:2px solid var(--moon);outline-offset:2px}
+button,select,input,textarea{font:inherit;color:inherit}
+:where(a,button,select,input,textarea,summary,[tabindex]):focus-visible{outline:2px solid var(--moon);outline-offset:2px}
 .wrap{max-width:780px;margin:0 auto;padding:clamp(24px,4vw,48px) max(4vw,16px) 64px}
 h1,h2{font-family:var(--serif);font-weight:400;line-height:1.05;text-wrap:balance}
-h1{font-size:clamp(34px,6vw,50px)}h2{font-size:clamp(26px,4vw,34px)}
-h1 em,h2 em{font-style:italic;color:var(--mist)}
+h1{font-size:clamp(34px,6vw,50px)}h1 em{font-style:italic;color:var(--mist)}
+p{text-align:justify;hyphens:auto}
 .sub{color:var(--mist);margin-top:.6rem;max-width:62ch}
 .btn{background:none;border:1px solid var(--field);padding:.7rem 1.2rem;min-height:44px;cursor:pointer;letter-spacing:.02em}
 .btn:hover{border-color:var(--moon)}
@@ -31,73 +32,65 @@ h1 em,h2 em{font-style:italic;color:var(--mist)}
 .btn.main:hover{background:#fff}
 .btn:disabled{opacity:.4;cursor:not-allowed}
 [hidden]{display:none!important}
-p{text-align:justify;hyphens:auto}
-.back{display:inline-flex;align-items:center;min-height:44px;color:var(--mist);text-decoration:none;font-size:15px;margin-bottom:.6rem}
-.back:hover{color:var(--moon)}
+.sl{display:block;width:100%;background-color:#fff;background-repeat:no-repeat;background-size:100% 400%}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 
 <style>
-.setup{display:grid;gap:1.6rem;margin-top:2rem}
+.back{display:inline-flex;align-items:center;min-height:44px;color:var(--mist);text-decoration:none;font-size:15px;margin-bottom:.4rem}
+.back:hover{color:var(--moon)}
+.tabs{display:flex;flex-wrap:wrap;gap:.4rem;margin:1.2rem 0 0}
+.tabs a{border:1px solid var(--smoke);padding:.5rem 1rem;min-height:44px;display:flex;align-items:center;color:var(--mist);text-decoration:none}
+.tabs a:hover{color:var(--moon);border-color:var(--field)}
+.tabs a[aria-current=page]{color:var(--ink);background:var(--moon);border-color:var(--moon);font-weight:600}
+.setup{display:grid;gap:1.4rem;margin-top:1.8rem}
 .fs{border:1px solid var(--smoke);background:var(--ash);padding:1.1rem 1.2rem}
 .fs legend{font-size:14px;color:var(--mist);padding:0 .4rem}
-.choice{display:grid;gap:.5rem}
-.choice label{display:flex;gap:.8rem;align-items:flex-start;padding:.65rem .8rem;border:1px solid var(--smoke);cursor:pointer;min-height:44px}
-.choice label:has(input:checked){border-color:var(--moon);background:rgba(236,235,228,.05)}
-.choice input{margin-top:.35rem;accent-color:var(--moon);width:18px;height:18px;flex:none}
-.choice b{font-weight:600}.choice small{display:block;color:var(--mist);font-size:14px}
 .chips{display:flex;flex-wrap:wrap;gap:.5rem}
 .chips label{border:1px solid var(--smoke);padding:.5rem .9rem;cursor:pointer;min-height:44px;display:flex;align-items:center;gap:.5rem}
-.chips label:has(input:checked){border-color:var(--moon)}
-.chips input{accent-color:var(--moon);width:16px;height:16px}
+.chips label:has(input:checked){border-color:var(--moon);background:rgba(236,235,228,.05)}
+.chips input{accent-color:var(--moon);width:16px;height:16px;flex:none}
+.chips small{color:var(--mist);font-size:13px}
 .row{display:flex;flex-wrap:wrap;gap:1rem;align-items:center}
 select{background:var(--ink);border:1px solid var(--field);padding:.6rem .8rem;min-height:44px;font-size:16px}
 .pool{color:var(--mist);font-size:15px}
-.clock{display:flex;align-items:baseline;gap:.6rem;font-family:var(--serif)}
-.clock b{font-size:44px;font-weight:400;line-height:1}
 .resume{border:1px solid var(--warn);padding:1rem 1.2rem;display:flex;flex-wrap:wrap;gap:1rem;align-items:center;justify-content:space-between}
 .loading{color:var(--mist);margin-top:2rem}
 </style>
 <main class="wrap" id="v-setup">
-  <a class="back" id="back" href="index.html#sumatif-2">← Kembali ke Sumatif 2</a>
-  <h1>Mode Latihan <em>Sumatif 2</em></h1>
-  <p class="sub">Seluruh soal Ujian Sumatif 2 (2023 sampai 2018), bisa ditambah pernyataan Benar/Salah Formatif 2023, dikerjakan dengan timer. Jawaban baru dikoreksi setelah kamu selesai atau waktu habis, seperti ujian sungguhan.</p>
+  <a class="back" id="back" href="index.html">← Kembali ke Langit Malam</a>
+  <h1>Latihan <em id="h-mod">Sumatif 2</em></h1>
+  <nav class="tabs" aria-label="Modul latihan">
+    <a href="#sumatif-2" data-m="sumatif-2">Sumatif 2</a>
+    <a href="#anatomi" data-m="anatomi">Anatomi</a>
+    <a href="#integrasi" data-m="integrasi">Integrasi</a>
+  </nav>
+  <p class="sub" id="intro"></p>
   <p class="loading" id="loading">Memuat soal…</p>
   <form class="setup" id="setup" hidden>
     <div class="resume" id="resume" hidden>
       <span>Ada sesi latihan yang belum selesai <span id="resume-info"></span>.</span>
       <span class="row"><button type="button" class="btn" id="resume-drop">Buang</button><button type="button" class="btn main" id="resume-go">Lanjutkan</button></span>
     </div>
-    <fieldset class="fs">
-      <legend>Sumber soal</legend>
-      <div class="choice">
-        <label><input type="radio" name="src" value="mix"><span><b>Campuran keduanya</b><small>Sekitar 70% pilihan ganda Ujian Sumatif 2, 30% Benar/Salah Formatif 2023</small></span></label>
-        <label><input type="radio" name="src" value="s" checked><span><b>Ujian Sumatif 2 saja</b><small>Pilihan ganda A–E, seluruh 445 soal tahun 2023–2018</small></span></label>
-        <label><input type="radio" name="src" value="f"><span><b>Formatif 2023 saja</b><small>85 pernyataan Benar/Salah dari bagian Sumatif 2 + Formatif</small></span></label>
-      </div>
-    </fieldset>
-    <fieldset class="fs" id="fs-year">
-      <legend>Tahun Sumatif 2</legend>
-      <div class="chips" id="years"></div>
-    </fieldset>
+    <div id="groups"></div>
     <fieldset class="fs">
       <legend>Jumlah soal &amp; waktu</legend>
-      <div class="row" style="justify-content:space-between">
+      <div class="row">
         <label class="row" style="gap:.6rem">Jumlah soal
           <select id="count"><option>20</option><option>30</option><option>40</option><option>50</option><option>60</option><option value="9999" selected>Semua soal</option></select>
         </label>
         <label class="row" style="gap:.6rem">Urutan
-          <select id="order"><option value="year" selected>Per tahun, 2023 → 2018</option><option value="rand">Acak</option></select>
+          <select id="order"><option value="list" id="order-list" selected>Urut</option><option value="rand">Acak</option></select>
         </label>
         <label class="row" style="gap:.6rem">Waktu
-          <select id="mins"><option value="30" selected>30 menit</option><option value="60">60 menit</option><option value="120">120 menit</option><option value="240">240 menit</option><option value="450">450 menit (±1 menit/soal)</option></select>
+          <select id="mins"><option value="30" selected>30 menit</option><option value="60">60 menit</option><option value="120">120 menit</option><option value="240">240 menit</option><option value="450">450 menit</option></select>
         </label>
       </div>
       <p class="pool" id="pool" style="margin-top:.6rem"></p>
     </fieldset>
-    <div class="row"><button class="btn main" type="submit" id="go">Mulai latihan</button><span class="pool">Pintasan: A–E memilih, ← → pindah soal, R tandai ragu</span></div>
+    <div class="row"><button class="btn main" type="submit" id="go">Mulai latihan</button><span class="pool" id="keys"></span></div>
   </form>
 </main>
 
@@ -114,7 +107,7 @@ select{background:var(--ink);border:1px solid var(--field);padding:.6rem .8rem;m
 .meta b{color:var(--moon);font-weight:600}
 .stem{font-size:18px;white-space:pre-line}
 .stem.bs{font-family:var(--serif);font-size:clamp(22px,3.4vw,27px);line-height:1.3}
-.imgs img{display:block;max-width:100%;height:auto;margin-top:1rem;border:1px solid var(--smoke);background:#fff}
+.imgs img,.imgs .sl{display:block;max-width:100%;height:auto;margin-top:1rem;border:1px solid var(--smoke);background-color:#fff}
 .opts{list-style:none;display:grid;gap:.55rem;margin-top:1.3rem}
 .opts button{width:100%;display:flex;gap:.9rem;align-items:flex-start;text-align:left;background:var(--ash);border:1px solid var(--smoke);padding:.8rem 1rem;min-height:48px;cursor:pointer}
 .opts button:hover{border-color:var(--field)}
@@ -123,6 +116,10 @@ select{background:var(--ink);border:1px solid var(--field);padding:.6rem .8rem;m
 .opts button[aria-pressed=true] .k{background:var(--moon);color:var(--ink);border-color:var(--moon)}
 .opts.two{grid-template-columns:1fr 1fr}
 .opts.two button{justify-content:center;font-size:18px}
+.txt{display:block;width:100%;margin-top:1.3rem;background:var(--ash);border:1px solid var(--field);padding:.8rem 1rem;font-size:17px;min-height:48px}
+textarea.txt{min-height:120px;resize:vertical;line-height:1.5}
+.txt:focus{border-color:var(--moon);outline:none}
+.hint{font-size:14px;color:var(--mist);margin-top:.4rem}
 .nav{display:flex;gap:.6rem;flex-wrap:wrap;margin-top:1.4rem}
 .nav .sp{flex:1}
 .btn.flag[aria-pressed=true]{border-color:var(--warn);color:var(--warn)}
@@ -145,7 +142,7 @@ select{background:var(--ink);border:1px solid var(--field);padding:.6rem .8rem;m
     <div class="track" id="track"><i id="track-i"></i></div>
   </div>
   <main class="wrap" style="padding-top:0">
-    <article class="card" id="card" aria-live="polite"></article>
+    <article class="card" id="card"></article>
     <div class="nav">
       <button class="btn" id="prev" type="button">← Sebelumnya</button>
       <button class="btn flag" id="flag" type="button" aria-pressed="false">Tandai ragu</button>
@@ -164,30 +161,35 @@ select{background:var(--ink);border:1px solid var(--field);padding:.6rem .8rem;m
 .score{display:grid;grid-template-columns:auto 1fr;gap:1.5rem 2rem;align-items:center;margin-top:1.6rem;border:1px solid var(--smoke);background:var(--ash);padding:1.4rem}
 .big{font-family:var(--serif);font-size:clamp(64px,14vw,104px);line-height:.9}
 .big small{font-size:.35em;color:var(--mist)}
-.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:.8rem}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:.8rem}
 .stats div{border-left:2px solid var(--smoke);padding-left:.7rem}
 .stats b{display:block;font-family:var(--serif);font-size:30px;font-weight:400;line-height:1.1}
 .stats span{font-size:14px;color:var(--mist)}
-.stats .ok{border-color:var(--ok)}.stats .no{border-color:var(--no)}
+.stats .ok{border-color:var(--ok)}.stats .no{border-color:var(--no)}.stats .wt{border-color:var(--warn)}
 .split{margin-top:1rem;font-size:15px;color:var(--mist)}
+.tnote{margin-top:1rem;border:1px solid var(--warn);color:var(--warn);padding:.8rem 1rem}
 .acts{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1.4rem}
+.acts.end{margin-top:2rem;border-top:1px solid var(--smoke);padding-top:1.4rem}
 .flt{display:flex;flex-wrap:wrap;gap:.4rem;margin:2rem 0 1rem}
 .flt button{border:1px solid var(--smoke);background:none;padding:.45rem .9rem;min-height:44px;cursor:pointer;font-size:15px}
 .flt button[aria-pressed=true]{border-color:var(--moon);background:rgba(236,235,228,.08)}
 .rv{border:1px solid var(--smoke);border-left-width:3px;padding:1rem 1.1rem;margin-bottom:.8rem}
-.rv.ok{border-left-color:var(--ok)}.rv.no{border-left-color:var(--no)}.rv.nil{border-left-color:var(--field)}
+.rv.ok{border-left-color:var(--ok)}.rv.no{border-left-color:var(--no)}.rv.nil{border-left-color:var(--field)}.rv.wt{border-left-color:var(--warn)}
 .rv .stem{font-size:16px}.rv .stem.bs{font-size:20px}
 .rv ol{list-style:none;margin-top:.7rem;display:grid;gap:.3rem;font-size:15px}
 .rv ol li{padding:.3rem .6rem;border:1px solid transparent}
 .rv li.key{border-color:var(--ok);color:#b8f5cf}
 .rv li.bad{border-color:var(--no);color:#fbc2c2;text-decoration:line-through}
-.vd{font-weight:600;margin-top:.7rem}.vd.ok{color:var(--ok)}.vd.no{color:var(--no)}.vd.nil{color:var(--mist)}
+.vd{font-weight:600;margin-top:.7rem}.vd.ok{color:var(--ok)}.vd.no{color:var(--no)}.vd.nil{color:var(--mist)}.vd.wt{color:var(--warn)}
+.mine{margin-top:.6rem;padding:.6rem .8rem;border:1px dashed var(--field);font-size:15px;white-space:pre-line}
 .why{margin-top:.6rem;font-size:15px;color:#d6d5ce}
 .why p{margin-top:.35rem}
 .why .lb{display:block;font-size:13px;color:var(--mist)}
 .why .note{color:var(--warn)}
-.tnote{margin-top:1rem;border:1px solid var(--warn);color:var(--warn);padding:.8rem 1rem}
-.acts.end{margin-top:2rem;border-top:1px solid var(--smoke);padding-top:1.4rem}
+.self{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;margin-top:.8rem;font-size:15px}
+.self button{border:1px solid var(--field);background:none;padding:.45rem .9rem;min-height:44px;cursor:pointer}
+.self button[data-g="1"][aria-pressed=true]{border-color:var(--ok);color:var(--ok)}
+.self button[data-g="0"][aria-pressed=true]{border-color:var(--no);color:var(--no)}
 @media(max-width:600px){.score{grid-template-columns:1fr}.opts.two{grid-template-columns:1fr}}
 </style>
 <main class="wrap" id="v-result" hidden>
@@ -208,6 +210,7 @@ select{background:var(--ink);border:1px solid var(--field);padding:.6rem .8rem;m
     <button type="button" data-f="no" aria-pressed="true">Salah &amp; kosong</button>
     <button type="button" data-f="all" aria-pressed="false">Semua</button>
     <button type="button" data-f="nil" aria-pressed="false">Belum dijawab</button>
+    <button type="button" data-f="wt" aria-pressed="false" id="flt-wt">Esai belum dinilai</button>
     <button type="button" data-f="ok" aria-pressed="false">Benar</button>
     <button type="button" data-f="flag" aria-pressed="false">Ditandai ragu</button>
   </div>
@@ -235,191 +238,341 @@ dialog .row{justify-content:flex-end;margin-top:1.2rem;gap:.6rem}
 
 <script>
 {
-const MIN = 30, KS = 'lat-s2-sesi', KH = 'lat-s2-riwayat';
+const MIN = 30;
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const ls = {get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}}, set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}, del(k){try{localStorage.removeItem(k)}catch(e){}}};
 const CONF = {T:'Tinggi', S:'Sedang', R:'Rendah'};
-let D = null, ses = null, tick = null;
-const byId = {};
+const getJ = f => fetch(f).then(r => { if (!r.ok) throw new Error(f); return r.json(); });
+const YEARS = ['2023','2022','2021','2020','2019','2018'];
+
+// Penilaian isian anatomi: sama persis dengan fungsi isRight di index.html
+const normA = t => (' ' + t.toLowerCase().replace(/[.,/()\-]/g, ' ') + ' ')
+  .replace(/ (arteria|arteri|artery|arteriae) /g, ' a ').replace(/ (vena|vein|venae) /g, ' v ').replace(/ (nervus|nerve) /g, ' n ')
+  .replace(/ (ramus) /g, ' r ').replace(/ (musculi|musculus|mm|m) /g, ' m ').replace(/ (vv) /g, ' v ').replace(/ (aa) /g, ' a ')
+  .replace(/[^a-z ]/g, ' ').replace(/\s+/g, ' ').trim();
+const lev = (a, b) => { const d = Array.from({length: a.length + 1}, (_, i) => [i]); for (let j = 1; j <= b.length; j++) d[0][j] = j;
+  for (let i = 1; i <= a.length; i++) for (let j = 1; j <= b.length; j++) d[i][j] = Math.min(d[i-1][j] + 1, d[i][j-1] + 1, d[i-1][j-1] + (a[i-1] === b[j-1] ? 0 : 1)); return d[a.length][b.length]; };
+const PFX = /^(a|v|n|r|m) /;
+const isianOk = (q, text) => {
+  const u = normA(text || ''); if (!u) return false;
+  return q.acc.some(acc => { const t = normA(acc);
+    const cmp = (x, y) => x === y || (y.length > 6 && lev(x, y) <= Math.max(1, Math.floor(y.length * 0.12)));
+    if (cmp(u, t)) return true;
+    const up = u.match(PFX), tp = t.match(PFX);
+    if (!up && tp) return cmp(u, t.replace(PFX, ''));
+    return false; });
+};
+
+// ---------- modul ----------
+const MODS = {
+  'sumatif-2': {
+    name: 'Sumatif 2', key: 'lat-s2-sesi', back: 'index.html#sumatif-2', order: 'Per tahun, 2023 → 2018',
+    intro: 'Seluruh soal Ujian Sumatif 2 (2023 sampai 2018), bisa ditambah pernyataan Benar/Salah Formatif 2023. Jawaban baru dikoreksi setelah kamu selesai atau waktu habis, seperti ujian sungguhan.',
+    keys: 'Pintasan: A–E atau B/S memilih, ← → pindah soal, R tandai ragu',
+    files: ['ujian2.json', 'peta2f.json'],
+    build([U, P]) {
+      const Q = [];
+      U.forEach(x => x.q.forEach(q => {
+        if (!q.ans || q.ans === '-' || !q.o || !q.o[q.ans]) return;
+        Q.push({id: x.id + '-' + q.n, kind: 'mc', g: {src: 's', y: x.year}, ord: [0, -x.year, q.n], lab: `Sumatif 2 ${x.year} no. ${q.n}`, tag: 'Pilihan ganda',
+          s: q.s, o: q.o, img: q.img || [], a: q.ans, c: q.conf, w: q.why, x: q.other, t: q.note});
+      }));
+      P.forEach(f => Q.push({id: 'f-' + f.n, kind: 'bs', g: {src: 'f'}, ord: [1, 0, f.n], lab: `Formatif 2023 no. ${f.n}`, tag: f.code + ' · Benar / Salah',
+        s: f.s, k: f.k, m: [...new Set((f.m || []).map(m => m.t).filter(Boolean))].sort()}));
+      return Q;
+    },
+    groups: [
+      {id: 'src', label: 'Sumber soal', items: [['s', 'Ujian Sumatif 2', 'pilihan ganda'], ['f', 'Formatif 2023', 'Benar/Salah']], def: ['s']},
+      {id: 'y', label: 'Tahun Sumatif 2', items: YEARS.map(y => [y, y]), only: s => s.src.includes('s')}
+    ],
+    split: [['mc', 'Pilihan ganda Sumatif 2'], ['bs', 'Benar/Salah Formatif 2023']]
+  },
+  'anatomi': {
+    name: 'Anatomi', key: 'lat-an-sesi', back: 'index.html#sumatif-anatomi', order: 'Urut: jantung, atas, bawah',
+    intro: 'Latihan spot anatomi: lihat struktur yang ditunjuk kotak kuning bertanda "?", lalu ketik namanya. Huruf besar/kecil, singkatan (a./arteri, v./vena, n./nervus) dan salah ketik kecil tetap dianggap benar, sama seperti di halaman Latihan Spot Anatomi.',
+    keys: 'Pintasan: ketik jawaban lalu Enter untuk soal berikutnya, ← → pindah soal (di luar kotak isian)',
+    files: ['latanat.json'],
+    build([A]) {
+      const Q = [];
+      A.forEach((x, gi) => x.q.forEach(q => Q.push({id: x.id + '-' + q.n, kind: 'isian', g: {grp: x.id}, ord: [gi, 0, q.n], lab: `Spot ${x.year} no. ${q.n}`, tag: 'Isian nama struktur',
+        s: q.s, img: q.img || [], acc: q.acc || [q.answer], ans: q.answer, c: q.conf, w: q.why, x: q.other, t: q.note})));
+      return Q;
+    },
+    groups: [{id: 'grp', label: 'Bagian', items: [['an-jantung', 'Jantung & pembuluh besar'], ['an-atas', 'Leher & ekstremitas atas'], ['an-bawah', 'Ekstremitas bawah']]}],
+    split: [['isian', 'Spot anatomi']]
+  },
+  'integrasi': {
+    name: 'Integrasi', key: 'lat-si-sesi', back: 'index.html#sumatif-integrasi', order: 'Per tahun, 2023 → 2018',
+    intro: 'Soal Sitasi Integrasi 2023 sampai 2018 (Histologi, Patologi Anatomi, Fisiologi, Patologi Klinik, Farmakologi). Pilihan ganda dikoreksi otomatis. Untuk soal esai, tulis jawabanmu; setelah selesai, bandingkan dengan kunci lalu nilai sendiri benar atau salah.',
+    keys: 'Pintasan: A–E memilih, ← → pindah soal, R tandai ragu',
+    files: ['sitasi.json'],
+    build([S]) {
+      const Q = [];
+      S.forEach(x => x.q.forEach(q => {
+        const esai = q.type === 'esai';
+        if (!esai && (!q.o || !q.o[q.ans])) return;
+        Q.push({id: x.id + '-' + q.n, kind: esai ? 'esai' : 'mc', g: {y: x.year, sec: q.sec, tp: esai ? 'esai' : 'mc'}, ord: [0, -x.year, q.n],
+          lab: `Sitasi Integrasi ${x.year} no. ${q.n}`, tag: (q.sec || '') + (esai ? ' · Esai' : ' · Pilihan ganda'),
+          s: q.s, o: q.o, img: q.img || [], a: q.ans, ans: q.answer, kf: q.kf, key: q.key, c: q.conf, w: q.why, x: q.other, t: q.note});
+      }));
+      return Q;
+    },
+    groups: [
+      {id: 'y', label: 'Tahun', items: YEARS.map(y => [y, y])},
+      {id: 'sec', label: 'Bagian', items: ['Histologi', 'Patologi Anatomi', 'Fisiologi', 'Patologi Klinik', 'Farmakologi'].map(s => [s, s])},
+      {id: 'tp', label: 'Jenis soal', items: [['mc', 'Pilihan ganda', 'dikoreksi otomatis'], ['esai', 'Esai', 'nilai sendiri']]}
+    ],
+    split: [['mc', 'Pilihan ganda'], ['esai', 'Esai']]
+  }
+};
+const CACHE = {};
+let M = null, mid = null, Q = [], byId = {}, ses = null, tick = null, loadTok = 0;
 
 const shuffle = a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.random() * (i + 1) | 0; [a[i], a[j]] = [a[j], a[i]]; } return a; };
 const fmt = ms => { const s = Math.max(0, Math.ceil(ms / 1000)), h = s / 3600 | 0, m = (s % 3600) / 60 | 0, p = n => String(n).padStart(2, '0'); return (h ? h + ':' + p(m) : p(m)) + ':' + p(s % 60); };
 const view = v => { ['setup','exam','result'].forEach(n => $('v-' + n).hidden = n !== v); scrollTo(0, 0); };
-const getQ = ref => byId[ref];
-const right = (q, a) => q.kind === 'f' ? a === q.k : a === q.a;
+const getQ = r => byId[r];
+const has = a => typeof a === 'string' && a.trim() !== '';
+// status satu soal: ok | no | nil (kosong) | wt (esai menunggu dinilai)
+function stat(r){
+  const q = getQ(r), a = ses.ans[r];
+  if (!has(a)) return 'nil';
+  if (q.kind === 'mc') return a === q.a ? 'ok' : 'no';
+  if (q.kind === 'bs') return a === q.k ? 'ok' : 'no';
+  if (q.kind === 'isian') return isianOk(q, a) ? 'ok' : 'no';
+  const g = (ses.grade || {})[r]; return g === 1 ? 'ok' : g === 0 ? 'no' : 'wt';
+}
+const imgHtml = q => (q.img || []).map(src => {
+  if (src.startsWith('spot|')) { const n = +src.split('|')[1], sheet = Math.floor((n - 1) / 4), row = (n - 1) % 4;
+    return `<span class="sl" role="img" aria-label="Gambar spot soal ${q.lab}" style="aspect-ratio:1100/620;background-image:url('p/spot/${sheet}.jpg');background-position:0 ${row * 100 / 3}%"></span>`; }
+  return `<img src="${esc(src)}" alt="Gambar soal ${esc(q.lab)}" loading="lazy">`;
+}).join('');
 
-// ---------- setup ----------
-if (!/github\.io$|^localhost$/.test(location.hostname)) $('back').hidden = true;
-const years = ['2023','2022','2021','2020','2019','2018'];
-$('years').innerHTML = years.map(y => `<label><input type="checkbox" value="${y}" checked>${y}</label>`).join('');
-const opts = () => ({src: document.querySelector('[name=src]:checked').value, years: [...$('years').querySelectorAll('input:checked')].map(i => i.value), count: +$('count').value, order: $('order').value, mins: +$('mins').value});
-function pools(o){
-  const S = o.src === 'f' ? [] : D.S.filter(q => o.years.includes(q.y)).map(q => q.id);
-  const F = o.src === 's' ? [] : D.F.map(q => q.id);
-  return {S, F};
+// ---------- modul & pengaturan ----------
+const back = $('back');
+if (!/github\.io$|^localhost$|^127\.0\.0\.1$/.test(location.hostname)) back.hidden = true;
+function route(){
+  // jangan pindah modul saat ujian berjalan: kembalikan alamat ke modul yang sedang dikerjakan
+  if (ses && !ses.done && !$('v-exam').hidden) { if (location.hash.slice(1) !== mid) history.replaceState(null, '', '#' + mid); return; }
+  const h = location.hash.slice(1);
+  openMod(MODS[h] ? h : 'sumatif-2');
+}
+function openMod(id){
+  mid = id; M = MODS[id]; const tok = ++loadTok;
+  clearInterval(tick); ses = null;
+  document.title = `Latihan ${M.name} · Langit Malam`;
+  $('h-mod').textContent = M.name; $('intro').textContent = M.intro; $('keys').textContent = M.keys;
+  back.href = M.back; back.textContent = `← Kembali ke ${M.name === 'Integrasi' ? 'Sumatif Integrasi' : M.name === 'Anatomi' ? 'Sumatif Anatomi' : 'Sumatif 2'}`;
+  document.querySelectorAll('.tabs a').forEach(a => a.dataset.m === id ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
+  $('order-list').textContent = M.order;
+  view('setup'); $('setup').hidden = true; $('loading').hidden = false; $('loading').textContent = 'Memuat soal…';
+  const p = CACHE[id] ? Promise.resolve(CACHE[id]) : Promise.all(M.files.map(getJ)).then(d => (CACHE[id] = M.build(d)));
+  p.then(list => {
+    if (tok !== loadTok) return;
+    Q = list; byId = {}; Q.forEach(q => byId[q.id] = q);
+    $('groups').innerHTML = M.groups.map(g => `<fieldset class="fs" data-g="${g.id}"><legend>${esc(g.label)}</legend><div class="chips">${g.items.map(([v, l, s]) =>
+      `<label><input type="checkbox" value="${esc(v)}"${!g.def || g.def.includes(v) ? ' checked' : ''}>${esc(l)}${s ? ` <small>${esc(s)}</small>` : ''} <small data-c="${esc(v)}"></small></label>`).join('')}</div></fieldset>`).join('');
+    $('loading').hidden = true; $('setup').hidden = false;
+    showSetup();
+  }).catch(() => { if (tok === loadTok) $('loading').textContent = 'Soal gagal dimuat. Coba muat ulang halaman.'; });
+}
+const sel = () => { const o = {}; M.groups.forEach(g => o[g.id] = [...document.querySelectorAll(`[data-g="${g.id}"] input:checked`)].map(i => i.value)); return o; };
+const opts = () => ({sel: sel(), count: +$('count').value, order: $('order').value, mins: +$('mins').value});
+function poolOf(o){
+  return Q.filter(q => M.groups.every(g => { const v = q.g[g.id]; return v === undefined || o.sel[g.id].includes(v); })).map(q => q.id);
 }
 function updPool(){
-  const o = opts(), p = pools(o);
-  $('fs-year').hidden = o.src === 'f';
-  const tot = p.S.length + p.F.length;
-  $('pool').textContent = `Bank soal terpilih: ${[o.src !== 'f' && `${p.S.length} pilihan ganda`, o.src !== 's' && `${p.F.length} Benar/Salah`].filter(Boolean).join(' + ')}. ${tot <= o.count ? `Semua ${tot} soal dipakai.` : `${o.count} soal akan diambil acak.`} Waktu ${o.mins} menit.`;
-  $('go').disabled = tot === 0;
+  if (!M || $('setup').hidden) return;
+  const o = opts(), pool = poolOf(o);
+  M.groups.forEach(g => { if (g.only) $('groups').querySelector(`[data-g="${g.id}"]`).hidden = !g.only(o.sel); });
+  const by = {}; pool.forEach(r => { const k = getQ(r).kind; by[k] = (by[k] || 0) + 1; });
+  const parts = M.split.filter(([k]) => by[k]).map(([k, l]) => `${by[k]} ${l.toLowerCase()}`);
+  $('pool').textContent = pool.length
+    ? `Bank soal terpilih: ${parts.join(' + ')}. ${pool.length <= o.count ? `Semua ${pool.length} soal dipakai.` : `${o.count} soal diambil acak.`} Waktu ${o.mins} menit.`
+    : 'Belum ada soal yang cocok. Centang minimal satu pilihan di tiap bagian.';
+  $('go').disabled = !pool.length;
 }
 $('setup').addEventListener('change', updPool);
 function draw(o){
-  const p = pools(o); shuffle(p.S); shuffle(p.F);
-  let nf = o.src === 'mix' ? Math.round(o.count * .3) : o.src === 'f' ? o.count : 0;
-  nf = Math.min(nf, p.F.length);
-  let ns = Math.min(o.count - nf, p.S.length);
-  nf = Math.min(p.F.length, o.count - ns);
-  const pickd = [...p.S.slice(0, ns), ...p.F.slice(0, nf)];
-  if (o.order === 'rand') return shuffle(pickd);
-  const idx = r => { const q = byId[r]; return q.kind === 'f' ? [0, q.n] : [-(+q.y), q.n]; };
-  return pickd.sort((a, b) => { const x = idx(a), y = idx(b); return byId[a].kind === byId[b].kind ? (x[0] - y[0] || x[1] - y[1]) : (byId[a].kind === 's' ? -1 : 1); });
+  let pool = poolOf(o);
+  if (pool.length > o.count) pool = shuffle(pool).slice(0, o.count);
+  if (o.order === 'rand') return shuffle(pool);
+  const cmp = (a, b) => { const x = getQ(a).ord, y = getQ(b).ord; for (let i = 0; i < x.length; i++) if (x[i] !== y[i]) return x[i] - y[i]; return 0; };
+  return pool.sort(cmp);
 }
 function start(list, label, mins){
-  mins = mins || 30;
-  ses = {list, ans: {}, flag: {}, i: 0, start: Date.now(), end: Date.now() + mins * 60000, label, mins};
+  mins = mins || MIN;
+  ses = {mod: mid, list, ans: {}, flag: {}, grade: {}, i: 0, start: Date.now(), end: Date.now() + mins * 60000, label, mins};
   save(); runExam();
 }
-$('setup').addEventListener('submit', e => { e.preventDefault(); const o = opts(); start(draw(o), o.src === 'mix' ? 'Campuran' : o.src === 's' ? 'Ujian Sumatif 2' : 'Formatif 2023', o.mins); });
-const save = () => ses && ls.set(KS, ses);
+$('setup').addEventListener('submit', e => { e.preventDefault(); const o = opts(); if (!poolOf(o).length) return; start(draw(o), M.name, o.mins); });
+const save = () => { if (ses && M) ls.set(M.key, ses); };
 
 function showSetup(){
   view('setup'); updPool();
-  const old = ls.get(KS);
-  if (old && old.list && old.list.every(r => byId[r]) && !old.done && old.end > Date.now()) {
+  const old = ls.get(M.key);
+  const valid = old && Array.isArray(old.list) && old.list.length && old.list.every(r => byId[r]) && !old.done;
+  if (valid && old.end > Date.now()) {
     $('resume').hidden = false;
-    $('resume-info').textContent = `(${Object.keys(old.ans).length}/${old.list.length} dijawab, sisa ${fmt(old.end - Date.now())})`;
-  } else { $('resume').hidden = true; if (old && old.list && old.list.every(r => byId[r]) && !old.done) { ses = old; finish(true); return; } }
+    $('resume-info').textContent = `(${old.list.filter(r => has(old.ans[r])).length}/${old.list.length} dijawab, sisa ${fmt(old.end - Date.now())})`;
+  } else {
+    $('resume').hidden = true;
+    if (valid) { ses = old; finish(true); return; }
+    if (old && !valid) ls.del(M.key);
+  }
 }
-$('resume-go').addEventListener('click', () => { ses = ls.get(KS); runExam(); });
-$('resume-drop').addEventListener('click', () => { ls.del(KS); $('resume').hidden = true; });
+$('resume-go').addEventListener('click', () => { ses = ls.get(M.key); ses.grade = ses.grade || {}; runExam(); });
+$('resume-drop').addEventListener('click', () => { ls.del(M.key); $('resume').hidden = true; });
 
-// ---------- exam ----------
+// ---------- ujian ----------
 function runExam(){
   view('exam'); render();
   clearInterval(tick); tick = setInterval(upd, 250); upd();
 }
 function upd(){
+  if (!ses || ses.done) return;
   const left = ses.end - Date.now(), frac = Math.max(0, left / ((ses.mins || MIN) * 60000));
   const st = left <= 60000 ? 'crit' : left <= 300000 ? 'warn' : '';
   $('timer').textContent = fmt(left); $('timer').className = 'timer ' + st;
   $('track').className = 'track ' + st; $('track-i').style.width = (frac * 100) + '%';
   if (left <= 0) finish(true);
 }
+const answered = () => ses.list.filter(r => has(ses.ans[r])).length;
+function progText(){
+  $('prog').textContent = `Soal ${ses.i + 1} dari ${ses.list.length} · ${answered()} dijawab`;
+}
+function numsHtml(){
+  return ses.list.map((r, i) => `<button type="button" data-i="${i}" class="${has(ses.ans[r]) ? 'done' : ''} ${ses.flag[r] ? 'flag' : ''} ${i === ses.i ? 'cur' : ''}" aria-label="Soal ${i + 1}${has(ses.ans[r]) ? ', dijawab' : ''}${ses.flag[r] ? ', ragu' : ''}">${i + 1}</button>`).join('');
+}
 function render(){
   const ref = ses.list[ses.i], q = getQ(ref), a = ses.ans[ref], n = ses.list.length;
-  const done = Object.keys(ses.ans).length;
-  $('prog').textContent = `Soal ${ses.i + 1} dari ${n} · ${done} dijawab${q.kind === 's' ? ` · ${q.y}` : ''}`;
-  const meta = q.kind === 'f'
-    ? `<b>Formatif 2023 no. ${q.n}</b><span>${esc(q.code)}</span><span>Benar / Salah</span>`
-    : `<b>Sumatif 2 ${esc(q.y)} no. ${q.n}</b><span>Pilihan ganda</span>`;
-  const body = q.kind === 'f'
-    ? `<p class="stem bs">${esc(q.s)}</p><ol class="opts two">${[['B','Benar'],['S','Salah']].map(([k,t]) => `<li><button type="button" data-k="${k}" aria-pressed="${a === k}"><span class="k">${k}</span><span>${t}</span></button></li>`).join('')}</ol>`
-    : `<p class="stem">${esc(q.s)}</p><div class="imgs">${q.img.map(s => `<img src="${esc(s)}" alt="Gambar soal no. ${q.n}" loading="lazy">`).join('')}</div>
-       <ol class="opts">${Object.entries(q.o).map(([k,t]) => `<li><button type="button" data-k="${esc(k)}" aria-pressed="${a === k}"><span class="k">${esc(k)}</span><span>${esc(t)}</span></button></li>`).join('')}</ol>`;
-  $('card').innerHTML = `<div class="meta"><span>${ses.i + 1}.</span>${meta}</div>${body}`;
+  progText();
+  let body = '';
+  if (q.kind === 'bs') body = `<p class="stem bs">${esc(q.s)}</p><ol class="opts two">${[['B','Benar'],['S','Salah']].map(([k,t]) => `<li><button type="button" data-k="${k}" aria-pressed="${a === k}"><span class="k">${k}</span><span>${t}</span></button></li>`).join('')}</ol>`;
+  else {
+    body = `<p class="stem">${esc(q.s)}</p><div class="imgs">${imgHtml(q)}</div>`;
+    if (q.kind === 'mc') body += `<ol class="opts">${Object.entries(q.o).map(([k,t]) => `<li><button type="button" data-k="${esc(k)}" aria-pressed="${a === k}"><span class="k">${esc(k)}</span><span>${esc(t)}</span></button></li>`).join('')}</ol>`;
+    else if (q.kind === 'isian') body += `<input class="txt" id="ans" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Ketik nama struktur…" aria-label="Jawaban soal ${ses.i + 1}" value="${esc(a || '')}"><p class="hint">Tekan Enter untuk lanjut ke soal berikutnya.</p>`;
+    else body += `<textarea class="txt" id="ans" placeholder="Tulis jawabanmu…" aria-label="Jawaban soal ${ses.i + 1}">${esc(a || '')}</textarea><p class="hint">Jawaban esai kamu nilai sendiri setelah latihan selesai.</p>`;
+  }
+  $('card').innerHTML = `<div class="meta"><span>${ses.i + 1}.</span><b>${esc(q.lab)}</b><span>${esc(q.tag)}</span></div>${body}`;
   $('card').querySelectorAll('.opts button').forEach(b => b.addEventListener('click', () => pick(b.dataset.k)));
+  const inp = $('ans');
+  if (inp) {
+    inp.addEventListener('input', () => { if (has(inp.value)) ses.ans[ref] = inp.value; else delete ses.ans[ref]; save(); progText(); const b = $('nums').querySelector(`[data-i="${ses.i}"]`); if (b) b.classList.toggle('done', has(inp.value)); });
+    if (q.kind === 'isian') inp.addEventListener('keydown', e => { if (e.key === 'Enter' && !e.isComposing) { e.preventDefault(); ses.i === n - 1 ? ask() : go(ses.i + 1); } });
+    if (matchMedia('(pointer:fine)').matches) inp.focus({preventScroll: true});
+  }
   $('prev').disabled = ses.i === 0;
   $('next').textContent = ses.i === n - 1 ? 'Selesai →' : 'Berikutnya →';
   $('flag').setAttribute('aria-pressed', !!ses.flag[ref]);
-  $('nums').innerHTML = ses.list.map((r, i) => `<button type="button" data-i="${i}" class="${ses.ans[r] ? 'done' : ''} ${ses.flag[r] ? 'flag' : ''} ${i === ses.i ? 'cur' : ''}" aria-label="Soal ${i + 1}${ses.ans[r] ? ', dijawab' : ''}${ses.flag[r] ? ', ragu' : ''}">${i + 1}</button>`).join('');
+  $('nums').innerHTML = numsHtml();
 }
 function pick(k){
   const ref = ses.list[ses.i];
   if (ses.ans[ref] === k) delete ses.ans[ref]; else ses.ans[ref] = k;
   save(); render();
 }
-const go = i => { if (i < 0 || i >= ses.list.length) return; ses.i = i; save(); render(); scrollTo(0, 0); };
+const go = i => { if (!ses || i < 0 || i >= ses.list.length) return; ses.i = i; save(); render(); scrollTo(0, 0); };
 $('prev').addEventListener('click', () => go(ses.i - 1));
 $('next').addEventListener('click', () => ses.i === ses.list.length - 1 ? ask() : go(ses.i + 1));
-$('flag').addEventListener('click', () => { const r = ses.list[ses.i]; ses.flag[r] ? delete ses.flag[r] : ses.flag[r] = 1; save(); render(); });
+$('flag').addEventListener('click', () => { const r = ses.list[ses.i]; if (ses.flag[r]) delete ses.flag[r]; else ses.flag[r] = 1; save(); $('flag').setAttribute('aria-pressed', !!ses.flag[r]); $('nums').innerHTML = numsHtml(); });
 $('nums').addEventListener('click', e => { const b = e.target.closest('button'); if (b) go(+b.dataset.i); });
 $('finish').addEventListener('click', ask);
 function ask(){
-  const n = ses.list.length, d = Object.keys(ses.ans).length, f = Object.keys(ses.flag).length;
+  const n = ses.list.length, d = answered(), f = Object.keys(ses.flag).length;
   $('dlg-m').textContent = `${d} dari ${n} soal sudah dijawab${n - d ? `, ${n - d} masih kosong` : ''}${f ? `, ${f} ditandai ragu` : ''}. Sisa waktu ${fmt(ses.end - Date.now())}.`;
   try { $('dlg').showModal(); } catch (e) { finish(false); }
 }
 $('dlg-no').addEventListener('click', () => $('dlg').close());
 $('dlg-ok').addEventListener('click', () => { $('dlg').close(); finish(false); });
 document.addEventListener('keydown', e => {
-  if ($('v-exam').hidden || $('dlg').open || e.ctrlKey || e.metaKey || e.altKey || /INPUT|SELECT|TEXTAREA/.test(e.target.tagName)) return;
+  if ($('v-exam').hidden || !ses || $('dlg').open || e.ctrlKey || e.metaKey || e.altKey || /INPUT|SELECT|TEXTAREA/.test(e.target.tagName)) return;
   const q = getQ(ses.list[ses.i]), k = e.key.toLowerCase();
   if (e.key === 'ArrowRight') go(ses.i + 1);
   else if (e.key === 'ArrowLeft') go(ses.i - 1);
-  else if (q.kind === 'f' && (k === 'b' || k === 's')) pick(k.toUpperCase());
-  else if (q.kind === 's' && q.o[k]) pick(k);
+  else if (q.kind === 'bs' && (k === 'b' || k === 's')) pick(k.toUpperCase());
+  else if (q.kind === 'mc' && q.o[k]) pick(k);
   else if (k === 'r') $('flag').click();
 });
 
-// ---------- result ----------
+// ---------- hasil ----------
 function finish(timeout){
   clearInterval(tick);
-  if (!ses || ses.done) return;
   if ($('dlg').open) $('dlg').close();
+  if (!ses || ses.done) return;
   const now = Math.min(Date.now(), ses.end);
-  ses.done = true; ses.used = now - ses.start; ses.timeout = timeout;
-  const n = ses.list.length;
-  let ok = 0, no = 0; const part = {s: [0, 0], f: [0, 0]};
-  ses.list.forEach(r => { const q = getQ(r), a = ses.ans[r]; part[q.kind][1]++; if (a && right(q, a)) { ok++; part[q.kind][0]++; } else if (a) no++; });
-  ls.del(KS); ls.del(KH);
+  ses.done = true; ses.used = now - ses.start; ses.timeout = timeout; ses.grade = ses.grade || {};
+  ls.del(M.key); ls.del('lat-s2-riwayat');
   view('result');
-  $('r-sub').textContent = `${ses.label} · ${n} soal · ${timeout ? 'waktu habis, jawaban dikumpulkan otomatis' : 'selesai dalam ' + fmt(ses.used) + ' dari ' + fmt((ses.mins || MIN) * 60000)}`;
-  $('r-big').innerHTML = `${Math.round(ok / n * 100)}<small>%</small>`;
-  $('r-stats').innerHTML = `<div class="ok"><b>${ok}</b><span>benar</span></div><div class="no"><b>${no}</b><span>salah</span></div><div><b>${n - ok - no}</b><span>kosong</span></div><div><b>${fmt(ses.used)}</b><span>waktu terpakai</span></div>`;
-  $('r-split').textContent = [part.s[1] && `Pilihan ganda Sumatif 2: ${part.s[0]}/${part.s[1]} benar`, part.f[1] && `Benar/Salah Formatif 2023: ${part.f[0]}/${part.f[1]} benar`].filter(Boolean).join(' · ');
-  const nil = n - ok - no;
+  $('r-sub').textContent = `Latihan ${ses.label} · ${ses.list.length} soal · ${timeout ? 'waktu habis, jawaban dikumpulkan otomatis' : 'selesai dalam ' + fmt(ses.used) + ' dari ' + fmt((ses.mins || MIN) * 60000)}`;
+  score();
+  const nil = ses.list.filter(r => stat(r) === 'nil').length;
   $('r-note').hidden = !timeout;
-  $('r-note').textContent = `Waktu habis${nil ? `, ${nil} soal belum sempat dijawab` : ''}. Semua ${n} soal dibuka di bawah lengkap dengan kunci dan pembahasan supaya bisa kamu baca dan bahas dulu.`;
+  $('r-note').textContent = `Waktu habis${nil ? `, ${nil} soal belum sempat dijawab` : ''}. Semua ${ses.list.length} soal dibuka di bawah lengkap dengan kunci dan pembahasan supaya bisa kamu baca dan bahas dulu.`;
+  $('flt-wt').hidden = !ses.list.some(r => getQ(r).kind === 'esai');
   setFlt(timeout ? 'all' : 'no');
 }
-function rvHtml(r, i){
-  const q = getQ(r), a = ses.ans[r], st = !a ? 'nil' : right(q, a) ? 'ok' : 'no';
-  const vd = st === 'ok' ? '✓ Benar' : st === 'no' ? `✗ Salah — kamu menjawab ${q.kind === 'f' ? (a === 'B' ? 'Benar' : 'Salah') : a.toUpperCase()}` : '— Tidak dijawab';
-  if (q.kind === 'f') return `<article class="rv ${st}"><div class="meta"><span>${i + 1}.</span><b>Formatif 2023 no. ${q.n}</b><span>${esc(q.code)}</span>${ses.flag[r] ? '<span style="color:var(--warn)">ragu</span>' : ''}</div>
-    <p class="stem bs">${esc(q.s)}</p><p class="vd ${st}">${vd}</p>
-    <div class="why"><p><span class="lb">Kunci</span>${q.k === 'B' ? 'Benar' : 'Salah'}</p>${q.m.length ? `<p><span class="lb">Konsep yang sama di Sumatif 2</span>${q.m.map(esc).join(' · ')}</p>` : ''}</div></article>`;
-  return `<article class="rv ${st}"><div class="meta"><span>${i + 1}.</span><b>Sumatif 2 ${esc(q.y)} no. ${q.n}</b>${ses.flag[r] ? '<span style="color:var(--warn)">ragu</span>' : ''}</div>
-    <p class="stem">${esc(q.s)}</p><div class="imgs">${q.img.map(s => `<img src="${esc(s)}" alt="Gambar soal no. ${q.n}" loading="lazy">`).join('')}</div>
-    <ol>${Object.entries(q.o).map(([k,t]) => `<li class="${k === q.a ? 'key' : k === a ? 'bad' : ''}"><b>${esc(k.toUpperCase())}.</b> ${esc(t)}</li>`).join('')}</ol>
-    <p class="vd ${st}">${vd}. Jawaban: ${q.a.toUpperCase()}</p>
-    <div class="why">${q.w ? `<p><span class="lb">Alasan</span>${esc(q.w)}</p>` : ''}${q.x ? `<p><span class="lb">Pilihan lain salah karena</span>${esc(q.x)}</p>` : ''}<p><span class="lb">Keyakinan kunci</span>${CONF[q.c] || '-'}</p>${q.t ? `<p class="note"><span class="lb">Catatan</span>${esc(q.t)}</p>` : ''}</div></article>`;
+function score(){
+  const n = ses.list.length, c = {ok: 0, no: 0, nil: 0, wt: 0}, part = {};
+  ses.list.forEach(r => { const s = stat(r), k = getQ(r).kind; c[s]++; part[k] = part[k] || [0, 0]; part[k][1]++; if (s === 'ok') part[k][0]++; });
+  $('r-big').innerHTML = `${Math.round(c.ok / n * 100)}<small>%</small>`;
+  $('r-stats').innerHTML = `<div class="ok"><b>${c.ok}</b><span>benar</span></div><div class="no"><b>${c.no}</b><span>salah</span></div><div><b>${c.nil}</b><span>kosong</span></div>${c.wt ? `<div class="wt"><b>${c.wt}</b><span>esai belum dinilai</span></div>` : ''}<div><b>${fmt(ses.used)}</b><span>waktu terpakai</span></div>`;
+  $('r-split').textContent = M.split.filter(([k]) => part[k]).map(([k, l]) => `${l}: ${part[k][0]}/${part[k][1]} benar`).join(' · ') + (c.wt ? ` · Nilai sendiri ${c.wt} esai di bawah supaya skornya lengkap.` : '');
 }
+function rvHtml(r, i){
+  const q = getQ(r), a = ses.ans[r], st = stat(r);
+  const flag = ses.flag[r] ? '<span style="color:var(--warn)">ragu</span>' : '';
+  const head = `<div class="meta"><span>${i + 1}.</span><b>${esc(q.lab)}</b><span>${esc(q.tag)}</span>${flag}</div>`;
+  const vdTxt = {ok: '✓ Benar', no: '✗ Salah', nil: '— Tidak dijawab', wt: '• Belum dinilai'}[st];
+  const why = (q.w ? `<p><span class="lb">${q.kind === 'isian' ? 'Penjelasan' : 'Alasan'}</span>${esc(q.w)}</p>` : '') +
+    (q.x ? `<p><span class="lb">${q.kind === 'isian' ? 'Catatan' : 'Pilihan lain salah karena'}</span>${esc(q.x)}</p>` : '') +
+    (q.c ? `<p><span class="lb">Keyakinan kunci</span>${CONF[q.c] || '-'}</p>` : '') +
+    (q.key && q.key !== q.a ? `<p class="note"><span class="lb">Kunci file sitasi</span>${esc(q.key.toUpperCase())} — berbeda dari pembahasan ini, lihat catatan</p>` : '') +
+    (q.t ? `<p class="note"><span class="lb">Catatan</span>${esc(q.t)}</p>` : '');
+  if (q.kind === 'bs') return `<article class="rv ${st}">${head}<p class="stem bs">${esc(q.s)}</p>
+    <p class="vd ${st}">${vdTxt}${has(a) ? ` — kamu menjawab ${a === 'B' ? 'Benar' : 'Salah'}` : ''}</p>
+    <div class="why"><p><span class="lb">Kunci</span>${q.k === 'B' ? 'Benar' : 'Salah'}</p>${q.m.length ? `<p><span class="lb">Konsep yang sama di Sumatif 2</span>${q.m.map(esc).join(' · ')}</p>` : ''}</div></article>`;
+  let mid = '';
+  if (q.kind === 'mc') mid = `<ol>${Object.entries(q.o).map(([k,t]) => `<li class="${k === q.a ? 'key' : k === a ? 'bad' : ''}"><b>${esc(k.toUpperCase())}.</b> ${esc(t)}</li>`).join('')}</ol>
+    <p class="vd ${st}">${vdTxt}${st === 'no' ? ` — kamu memilih ${esc(a.toUpperCase())}` : ''}. Jawaban: ${esc(q.a.toUpperCase())}</p>`;
+  else if (q.kind === 'isian') mid = (has(a) ? `<p class="mine">Jawabanmu: ${esc(a)}</p>` : '') + `<p class="vd ${st}">${vdTxt}. Jawaban: ${esc(q.ans)}</p>`;
+  else mid = `<p class="mine">${has(a) ? 'Jawabanmu: ' + esc(a) : 'Kamu tidak menulis jawaban.'}</p>
+    <p class="vd ${st}">${vdTxt}</p>
+    <div class="why"><p><span class="lb">Kunci jawaban</span>${esc(q.ans)}</p>${q.kf ? `<p><span class="lb">Jawaban di file sitasi</span>${esc(q.kf)}</p>` : ''}</div>
+    ${has(a) ? `<div class="self" data-r="${esc(r)}"><span>Nilai jawabanmu sendiri:</span><button type="button" data-g="1" aria-pressed="${ses.grade[r] === 1}">Benar</button><button type="button" data-g="0" aria-pressed="${ses.grade[r] === 0}">Salah</button></div>` : ''}`;
+  return `<article class="rv ${st}" data-r="${esc(r)}">${head}<p class="stem">${esc(q.s)}</p><div class="imgs">${imgHtml(q)}</div>${mid}<div class="why">${why}</div></article>`;
+}
+let curF = 'no';
 function setFlt(f){
+  curF = f;
   $('flt').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.f === f));
-  const keep = r => { const q = getQ(r), a = ses.ans[r], ok = a && right(q, a); return f === 'all' || (f === 'ok' && ok) || (f === 'no' && !ok) || (f === 'nil' && !a) || (f === 'flag' && ses.flag[r]); };
+  const keep = r => { const s = stat(r); return f === 'all' || f === s || (f === 'no' && s !== 'ok') || (f === 'flag' && ses.flag[r]); };
   const html = ses.list.map((r, i) => keep(r) ? rvHtml(r, i) : '').join('');
   $('review').innerHTML = html || '<p class="sub">Tidak ada soal di kelompok ini.</p>';
 }
 $('flt').addEventListener('click', e => { const b = e.target.closest('button'); if (b) setFlt(b.dataset.f); });
+$('review').addEventListener('click', e => {
+  const b = e.target.closest('.self button'); if (!b) return;
+  const r = b.parentElement.dataset.r, g = +b.dataset.g;
+  if (ses.grade[r] === g) delete ses.grade[r]; else ses.grade[r] = g;
+  const art = b.closest('.rv'), i = ses.list.indexOf(r);
+  const tmp = document.createElement('div'); tmp.innerHTML = rvHtml(r, i); art.replaceWith(tmp.firstElementChild);
+  score();
+});
 document.querySelectorAll('[data-act]').forEach(b => b.addEventListener('click', () => {
+  if (!ses) return;
   const act = b.dataset.act, mins = ses.mins || MIN;
-  if (act === 'new') return showSetup();
+  if (act === 'new') { ses = null; return showSetup(); }
   if (act === 'same') return start(ses.list.slice(), ses.label, mins);
-  const l = ses.list.filter(r => { const a = ses.ans[r]; return !(a && right(getQ(r), a)); });
+  const l = ses.list.filter(r => stat(r) !== 'ok');
   if (!l.length) { setFlt('all'); return; }
-  start(l, 'Ulang soal salah & kosong', mins);
+  start(l, M.name + ' · ulang salah & kosong', mins);
 }));
 document.addEventListener('visibilitychange', () => { if (!document.hidden && ses && !ses.done && !$('v-exam').hidden) upd(); });
-
-// ---------- load ----------
-const getJ = f => fetch(f).then(r => { if (!r.ok) throw new Error(f); return r.json(); });
-Promise.all([getJ('ujian2.json'), getJ('peta2f.json')]).then(([U, P]) => {
-  const j = {S: [], F: []};
-  U.forEach(x => x.q.forEach(q => {
-    if (!q.ans || q.ans === '-' || !q.o || !q.o[q.ans]) return;
-    j.S.push({id: x.id + '-' + q.n, y: x.year, n: q.n, s: q.s, o: q.o, img: q.img || [], a: q.ans, c: q.conf, w: q.why, x: q.other, t: q.note});
-  }));
-  P.forEach(f => j.F.push({n: f.n, code: f.code, s: f.s, k: f.k, m: [...new Set((f.m || []).map(m => m.t).filter(Boolean))].sort()}));
-  D = j;
-  j.S.forEach(q => { q.kind = 's'; byId[q.id] = q; });
-  j.F.forEach(q => { q.kind = 'f'; q.id = 'f-' + q.n; byId[q.id] = q; });
-  $('loading').hidden = true; $('setup').hidden = false;
-  showSetup();
-}).catch(() => { $('loading').textContent = 'Soal gagal dimuat. Coba muat ulang halaman.'; });
+addEventListener('hashchange', route);
+route();
 }
 </script>
 </body>
