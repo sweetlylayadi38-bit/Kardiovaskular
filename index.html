@@ -228,10 +228,10 @@
   .q .opts button[aria-disabled="true"]{cursor:default}
   .q .opts .k{flex:0 0 1.6rem;height:1.6rem;display:grid;place-items:center;border:1px solid var(--smoke);font-size:.8rem;text-transform:uppercase}
   .q .opts button>span:last-child{flex:1;text-align:justify;text-justify:inter-word;hyphens:auto;-webkit-hyphens:auto;overflow-wrap:break-word}
-  .q .res p,.q .res .sup{text-align:justify;text-justify:inter-word;hyphens:auto;-webkit-hyphens:auto}
-  .q .res .sgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:.7rem;margin-top:.5rem}
-  .q .res .ss{margin:0;border:1px solid var(--smoke);background:#fff;cursor:zoom-in}
-  .q .res .ss figcaption{background:var(--paper);color:var(--mist);font-size:.74rem;letter-spacing:.04em;padding:.35rem .55rem;text-align:justify}
+  .q .res p,.q .res .sup,.fpb .res p,.fpb .res .sup{text-align:justify;text-justify:inter-word;hyphens:auto;-webkit-hyphens:auto}
+  .q .res .sgrid,.fpb .res .sgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:.7rem;margin-top:.5rem}
+  .q .res .ss,.fpb .res .ss{margin:0;border:1px solid var(--smoke);background:#fff;cursor:zoom-in}
+  .q .res .ss figcaption,.fpb .res .ss figcaption{background:var(--paper);color:var(--mist);font-size:.74rem;letter-spacing:.04em;padding:.35rem .55rem;text-align:justify}
   .q .opts button.right{border-color:#389758;background:rgba(60,140,90,.18)}
   .q .opts button.right .k{background:#389758;border-color:#389758;color:#0d0d0e}
   .q .opts button.wrong{border-color:#d0604f;background:rgba(170,70,60,.2)}
@@ -315,13 +315,20 @@
   @media (prefers-reduced-motion:reduce){.peta .cnt::after{transition:none}}
   .peta-h{font-family:var(--serif);font-weight:400;font-size:1.4rem;margin:1.8rem 0 .6rem}
   .q .res[hidden]{display:none}
-  .q .res{margin-top:1rem;padding:1rem 1.1rem;border-left:2px solid var(--moon);background:var(--sunk);color:var(--text2);font-size:.94rem;line-height:1.7;display:grid;gap:.45rem;text-align:justify;hyphens:auto;-webkit-hyphens:auto}
+  .q .res,.fpb .res{margin-top:1rem;padding:1rem 1.1rem;border-left:2px solid var(--moon);background:var(--sunk);color:var(--text2);font-size:.94rem;line-height:1.7;display:grid;gap:.45rem;text-align:justify;hyphens:auto;-webkit-hyphens:auto}
   .q .res .verdict{font-weight:600;color:var(--strong)}
   .q .res .verdict.ok{color:#18703a}.q .res .verdict.no{color:#b42318}
-  .q .res .lb{color:var(--mist);font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;margin-right:.35rem}
-  .q .res b{color:var(--strong);font-weight:600}
+  .q .res .lb,.fpb .res .lb{color:var(--mist);font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;margin-right:.35rem}
+  .q .res b,.fpb .res b{color:var(--strong);font-weight:600}
   .q .res .note{border-top:1px dashed var(--smoke);padding-top:.45rem}
   .q .res .kj.diff{color:#8a5a00}
+  .peta .fpb{padding:0 .8rem .8rem}
+  .peta .fpb .res{margin-top:0}
+  .fpb .fref ol{margin:.3rem 0 0;padding-left:1.3rem;display:grid;gap:.35rem}
+  .fpb .fref li{font-size:.88rem;line-height:1.6;text-align:justify;hyphens:auto;-webkit-hyphens:auto;overflow-wrap:anywhere}
+  .fpb .fref a{color:var(--moon);text-decoration:underline;text-decoration-color:var(--smoke);text-underline-offset:2px}
+  .fpb .fref a:hover{text-decoration-color:var(--moon)}
+  .peta .fpq-h{margin:.9rem 0 0;color:var(--mist);font-size:.72rem;letter-spacing:.18em;text-transform:uppercase}
   .bar .score{font-size:.85rem;color:var(--moon);letter-spacing:.04em}
   .bar button{background:none;border:1px solid var(--smoke);color:var(--moon);padding:.55rem .9rem;font:inherit;font-size:.82rem;cursor:pointer}
   .bar button:hover{border-color:var(--moon)}
@@ -432,6 +439,10 @@
     </details>
     <details class="group" id="grp-ujian-sumatif-2-formatif">
       <summary class="eyebrow">Ujian Sumatif 2 + Formatif <span class="gchev" aria-hidden="true"></span><span class="ghint">buka</span></summary>
+      <h2>Formatif 2 <em>2024</em></h2>
+      <p class="sub">Daftar 105 soal Ujian Formatif 2 Modul Kardiovaskular tahun 2024 sesuai nomornya, semuanya pernyataan Benar/Salah. Kunci tiap soal ditulis di sampingnya: <span style="color:#166534;font-weight:700">True</span> berwarna hijau dan <span style="color:#b91c1c;font-weight:700">False</span> berwarna merah, sesuai kunci di halaman review EMAS. Ketuk satu soal untuk membuka pembahasannya beserta sumbernya (slide kuliah, pedoman, jurnal, dan buku teks), lalu soal Sumatif tahun 2023–2018 yang sama atau satu konsep untuk langsung dikerjakan.</p>
+      <div class="peta-bar"><select id="peta2f24-flt" aria-label="Saring"><option value="all">Semua soal Formatif 2 2024</option><option value="ada">Formatif 2 2024 yang keluar di sumatif</option><option value="tidak">Formatif 2 2024 yang belum pernah keluar</option></select><span id="peta2f24-sum" role="status"></span></div>
+      <div id="peta-2f24" class="peta"></div>
       <h2>Formatif 2023 &amp; <em>soal sumatif sekonsep</em></h2>
       <p class="sub">Daftar 85 soal formatif Sumatif 2 tahun 2023 sesuai nomornya. Di bawah setiap soal formatif tertulis berapa soal Sumatif 2 (2023–2018) yang sama atau satu konsep dengannya, beserta soal-soalnya. Ketuk satu soal formatif untuk membuka soal-soal sumatifnya dan langsung kerjakan di situ: jawabanmu dikoreksi otomatis dan pembahasannya muncul di bawah soal.</p>
       <p class="latihan-go"><a href="latihan.html#sumatif-2">Mode latihan berwaktu · 30 menit →</a></p>
@@ -1224,6 +1235,9 @@ if (!('popover' in HTMLElement.prototype)) {
     }));
   }).catch(() => { document.getElementById('peta-2f').innerHTML = '<p class="empty">Daftar gagal dimuat. Coba muat ulang halaman.</p>'; });
   // Formatif 1 2026 -> soal sumatif yang sama/satu konsep (kunci formatif: f.k = 'T'/'F')
+  const fpbHtml = f => `<div class="res"><p><span class="lb">Pembahasan</span>${esc(f.p)}</p>` +
+    (f.r && f.r.length ? `<div class="fref"><span class="lb">Sumber pustaka</span><ol>${f.r.map(r => `<li>${r.u ? `<a href="${r.u}" target="_blank" rel="noopener">${esc(r.t)}</a>` : esc(r.t)}</li>`).join('')}</ol></div>` : '') +
+    supHtml(f) + `</div>` + (f.m.length ? `<p class="fpq-h">Soal sumatif yang sama atau satu konsep</p>` : '');
   const petaF = (file, boxId, fltId, sumId, nm) => fetch(file).then(r => r.json()).then(F => {
     const box = document.getElementById(boxId), flt = document.getElementById(fltId);
     const tot = F.reduce((a, f) => a + f.m.length, 0), ada = F.filter(f => f.m.length).length;
@@ -1234,9 +1248,10 @@ if (!('popover' in HTMLElement.prototype)) {
     box.innerHTML = F.map(f => `
       <details data-c="${f.m.length}" data-f="${f.n}">
         <summary>
-          <span class="ph"><b>${nm} no. ${f.n}</b><span class="k1 ${f.k === 'T' ? 't' : 'f'}">${f.k === 'T' ? 'True' : 'False'}</span>${f.kn ? `<span class="k1n">(${esc(f.kn)})</span>` : ''}${f.dup ? `<span>sama dengan no. ${f.dup}</span>` : ''}<span class="cnt ${f.m.length ? '' : 'zero'}">${f.m.length} soal sumatif sama/1 konsep</span><span class="pp"></span></span>
+          <span class="ph"><b>${nm} no. ${f.n}</b><span class="k1 ${f.k === 'T' ? 't' : 'f'}">${f.k === 'T' ? 'True' : 'False'}</span>${f.kn ? `<span class="k1n">(${esc(f.kn)})</span>` : ''}${f.dup ? `<span>sama dengan no. ${f.dup}</span>` : ''}${f.f23 ? `<span class="k1n">${f.f23[1] === 'sama' ? 'sama dengan' : 'mirip'} Formatif 2023 no. ${f.f23[0]}</span>` : ''}<span class="cnt ${f.m.length ? '' : 'zero'}">${f.m.length} soal sumatif sama/1 konsep</span><span class="pp"></span></span>
           <span class="ps">${esc(f.s)}</span>
         </summary>
+        ${f.p ? `<div class="fpb" data-f="${f.n}"></div>` : ''}
         ${f.m.length ? `<div class="pq" data-f="${f.n}"></div>`
           : `<p class="none">Belum ada soal sumatif tahun 2018–2023 yang sama atau satu konsep.</p>`}
       </details>`).join('');
@@ -1248,7 +1263,10 @@ if (!('popover' in HTMLElement.prototype)) {
       sum.textContent = flt.value === 'all' ? base : `Menampilkan ${n} soal · ${base}`;
     });
     box.querySelectorAll('details').forEach(d => d.addEventListener('toggle', () => {
-      const w = d.querySelector('.pq'); if (!d.open || !w || w.dataset.ready) return;
+      if (!d.open) return;
+      const pb = d.querySelector('.fpb');
+      if (pb && !pb.dataset.ready){ pb.dataset.ready = '1'; pb.innerHTML = fpbHtml(F.find(z => z.n === +pb.dataset.f)); lazy(pb); }
+      const w = d.querySelector('.pq'); if (!w || w.dataset.ready) return;
       const f = F.find(z => z.n === +w.dataset.f); w.dataset.ready = '1';
       w.innerHTML = pqTop(f) + f.m.map((m, i) => {
         const x = EXAMS.find(e => e.id === m.x), q = x && x.q.find(z => z.n === m.n);
@@ -1275,6 +1293,7 @@ if (!('popover' in HTMLElement.prototype)) {
   }).catch(() => { document.getElementById(boxId).innerHTML = '<p class="empty">Daftar gagal dimuat. Coba muat ulang halaman.</p>'; });
   petaF('formatif1.json?v=3', 'peta-1f', 'peta1-flt', 'peta1-sum', 'Formatif 1 2026');
   petaF('formatif-farmako.json?v=1', 'peta-ff', 'petaff-flt', 'petaff-sum', 'Formatif Farmako 2026');
+  petaF('formatif2-2024.json?v=1', 'peta-2f24', 'peta2f24-flt', 'peta2f24-sum', 'Formatif 2 2024');
   window.addEventListener('hashchange', show);
   // Skip link: pindahkan fokus tanpa mengubah hash (hash dipakai sebagai router halaman)
   document.querySelector('.skip').addEventListener('click', e => { e.preventDefault(); pageTitle.focus(); });
