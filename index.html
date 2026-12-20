@@ -848,12 +848,23 @@ if (!('popover' in HTMLElement.prototype)) {
         <div class="acc-body"></div>
       </details>`).join('');
     list.forEach(x => { x._set = set; EXAMS.push(x); updateMeta(x); });
-    box.insertAdjacentHTML('beforebegin', `<div class="set-reset"><button type="button" class="open-all" aria-pressed="false">Buka semua soal</button><button type="button" class="reset-all">Reset semua soal ${esc(set.code)}</button></div>`);
+    box.insertAdjacentHTML('beforebegin', `<div class="set-reset"><button type="button" class="open-all" aria-pressed="false">Buka semua soal</button><button type="button" class="open-all show-ans" aria-pressed="false">Buka semua jawaban</button><button type="button" class="reset-all">Reset semua soal ${esc(set.code)}</button></div>`);
     // buka/tutup semua tahun sekaligus; soal tetap tampil tanpa jawaban sampai diketuk
     const openAll = box.previousElementSibling.querySelector('.open-all'), accs = [...box.querySelectorAll(':scope > details.acc')];
     const syncAll = () => { const on = accs.every(d => d.open); openAll.setAttribute('aria-pressed', on); openAll.textContent = on ? 'Tutup semua soal' : 'Buka semua soal'; };
     openAll.addEventListener('click', () => { const on = openAll.getAttribute('aria-pressed') !== 'true'; accs.forEach(d => { d.open = on; }); syncAll(); say(on ? 'Semua soal ' + set.code + ' dibuka' : 'Semua soal ' + set.code + ' ditutup'); });
     accs.forEach(d => d.addEventListener('toggle', syncAll));
+    // tampilkan kunci & pembahasan semua soal tanpa mengubah jawaban tersimpan (skor tidak berubah)
+    const showAns = box.previousElementSibling.querySelector('.show-ans');
+    showAns.addEventListener('click', () => {
+      set.reveal = showAns.getAttribute('aria-pressed') !== 'true';
+      showAns.setAttribute('aria-pressed', set.reveal); showAns.textContent = set.reveal ? 'Sembunyikan jawaban' : 'Buka semua jawaban';
+      if (set.reveal && !accs.every(d => d.open)) { accs.forEach(d => { d.open = true; fillExam(d); }); syncAll(); }
+      list.forEach(x => { const st = store.get('lm-' + x.id);
+        document.querySelectorAll(`[id^="${x.id}-q-"], article.q[data-x="${x.id}"]`).forEach(art => {
+          const q = x.q.find(z => z.n === +art.dataset.n); if (q) paintQ(x, art, q, st[q.n]); }); });
+      say(set.reveal ? 'Semua jawaban ' + set.code + ' ditampilkan' : 'Jawaban ' + set.code + ' disembunyikan lagi');
+    });
     box.previousElementSibling.querySelector('.reset-all').addEventListener('click', async () => {
       if (!await ask(`Semua jawabanmu di ${set.code} (${list.map(x => x.year).join(', ')}) akan dihapus dari perangkat ini.`)) return;
       list.forEach(x => { store.set('lm-' + x.id, {}); store.set('lm-' + x.id + '-txt', {}); x.q.forEach(q => repaintQ(x, q.n)); updateMeta(x); });
@@ -956,11 +967,22 @@ if (!('popover' in HTMLElement.prototype)) {
   // tombol buka/tutup semua soal formatif (yang sedang tampil sesuai saringan); jawaban tetap tersembunyi sampai diketuk
   function petaOpenAll(box, bar, name){
     bar.insertAdjacentHTML('beforeend', '<button type="button" class="open-all" aria-pressed="false">Buka semua soal</button>');
-    const btn = bar.querySelector('.open-all'), dets = () => [...box.querySelectorAll(':scope > details')].filter(d => !d.hidden);
+    const btn = bar.querySelector('.open-all:not(.show-ans)'), dets = () => [...box.querySelectorAll(':scope > details')].filter(d => !d.hidden);
     const sync = () => { const v = dets(), on = v.length > 0 && v.every(d => d.open); btn.setAttribute('aria-pressed', on); btn.textContent = on ? 'Tutup semua soal' : 'Buka semua soal'; };
     btn.addEventListener('click', () => { const on = btn.getAttribute('aria-pressed') !== 'true'; dets().forEach(d => { d.open = on; }); sync(); say((on ? 'Semua soal ' : 'Semua soal ditutup: ') + name + (on ? ' dibuka' : '')); });
     box.querySelectorAll(':scope > details').forEach(d => d.addEventListener('toggle', sync));
     bar.querySelector('select').addEventListener('change', sync);
+    // buka semua soal sekaligus dengan jawaban & pembahasannya, tanpa mengubah jawaban tersimpan
+    bar.insertAdjacentHTML('beforeend', '<button type="button" class="open-all show-ans" aria-pressed="false">Buka semua jawaban</button>');
+    const ans = bar.querySelector('.show-ans');
+    ans.addEventListener('click', () => {
+      const on = ans.getAttribute('aria-pressed') !== 'true';
+      box.classList.toggle('reveal-ans', on); ans.setAttribute('aria-pressed', on); ans.textContent = on ? 'Sembunyikan jawaban' : 'Buka semua jawaban';
+      if (on) { dets().forEach(d => { d.open = true; }); sync(); }
+      box.querySelectorAll('article.q[data-x]').forEach(art => { const x = EXAMS.find(e => e.id === art.dataset.x), q = x && x.q.find(z => z.n === +art.dataset.n);
+        if (q) paintQ(x, art, q, store.get('lm-' + x.id)[q.n]); });
+      say(on ? 'Semua jawaban ' + name + ' ditampilkan' : 'Jawaban ' + name + ' disembunyikan lagi');
+    });
   }
   function petaReset(box, bar, all, pairsOf, name){
     const panel = document.createElement('div'); panel.className = 'pprog';
@@ -1082,6 +1104,8 @@ if (!('popover' in HTMLElement.prototype)) {
   function paintQ(x, art, q, chosen){
     const btns = art.querySelectorAll('.opts button'), res = art.querySelector('.res'), st = art.querySelector('.st');
     const rb = art.querySelector('.qreset'); if (rb) rb.hidden = !chosen;
+    // mode "Buka semua jawaban": soal yang belum dijawab tampil seperti diintip, tanpa disimpan
+    if (!chosen && ((x._set && x._set.reveal) || art.closest('.reveal-ans'))) chosen = q.type === 'esai' ? 'R' : 'peek';
     if (q.type === 'esai'){
       const rv = art.querySelector('.esai .reveal');
       if (!chosen){ rv.hidden = false; res.hidden = true; res.innerHTML = ''; st.textContent = 'belum dijawab'; st.className = 'st'; return; }
