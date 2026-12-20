@@ -5,6 +5,7 @@ Web belajar Modul Kardiovaskular: slide kuliah beserta penjelasan tiap slide.
 - **Sumatif 1** — Kuliah K1–K8, ditambah K9 dan K10 · Antiaritmia (`kuliah.json`; gambar memakai `p/k9`, `p/k10a` lewat field `img`)
 - **Sumatif 2** — Kuliah K9–K19 (`kuliah2.json`)
 - **Formatif 2 2024** — 105 soal Benar/Salah dengan kunci EMAS, pembahasan, sumber pustaka (pedoman, jurnal, buku teks), slide kuliah pendukung (`sl`), dan soal Sumatif 2018–2023 yang sama/satu konsep (`formatif2-2024.json`; dirender oleh `petaF` di `index.html`)
+- **Soal ulangan Sumatif 2** — Soal yang keluar lebih dari sekali (sama persis atau inti konsep dan jawabannya sama) hanya tampil sekali. Di `ujian2.json`: `rp` = ulangan dari [ujian, no] (disembunyikan, bisa dimunculkan lewat saringan "Termasuk soal ulangan", tidak masuk skor), `kl` = semua kemunculan soal yang tampil (label "Keluar n×"), `bd` = versi lain yang jawabannya berbeda (tetap tampil). Tautan soal sumatif di `formatif2-2024.json` dan `peta2f.json` sudah diringkas ke soal yang tampil (`k` = semua kemunculan); soal Formatif 2023 yang sama dengan Formatif 2 2024 dan kuncinya sama ditandai `f24` dan hanya tampil di daftar 2024. Latihan berwaktu mengambil tiap soal ulangan sekali per sesi.
 - **Sumatif Integrasi** — Materi praktikum PA, Histologi, Patologi Klinik, Fisiologi (`integrasi.json`)
 - **Sitasi Integrasi** — Soal praktikum integrasi 2018–2023 dengan jawaban dan slide pendukung (`sitasi.json`, gambar di `u/si/`)
 

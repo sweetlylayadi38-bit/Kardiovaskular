@@ -210,6 +210,10 @@
   .q .qn{font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;color:var(--mist)}
   .q .st{font-size:.68rem;letter-spacing:.12em;padding:.1rem .5rem;border:1px solid var(--smoke);color:var(--mist)}
   .q .st.ok{border-color:#389758;color:#18703a}.q .st.no{border-color:#d0604f;color:#b42318}
+  .q .kl{font-size:.68rem;letter-spacing:.12em;padding:.1rem .5rem;background:var(--moon);color:var(--ash)}
+  .q .klx{font-size:.82rem;line-height:1.55;color:var(--mist);margin:-.25rem 0 .6rem;text-align:justify;hyphens:auto;-webkit-hyphens:auto}
+  .q .klx.bd{color:#8a5a00}
+  .ulinfo{font-size:.85rem;line-height:1.6;color:var(--mist);margin:0 0 .9rem;text-align:justify;hyphens:auto;-webkit-hyphens:auto}
   .q .qs{color:var(--moon);font-size:1rem;line-height:1.7;text-align:justify;hyphens:auto;-webkit-hyphens:auto}
   .q figure{margin:.9rem 0 0;max-width:520px}
   .q .isi{display:flex;gap:.5rem;margin:1rem 0 .4rem}
@@ -310,6 +314,7 @@
   .peta .ps{text-align:justify;hyphens:auto;-webkit-hyphens:auto;font-size:.95rem}
   .peta .pq{padding:0 .8rem .8rem;display:grid;gap:1rem}
   .peta .none{padding:0 1rem 1rem;color:var(--mist);font-size:.88rem;text-align:justify}
+  .pnote{font-size:.85rem;line-height:1.6;color:var(--mist);margin:.2rem 0 .8rem;text-align:justify;hyphens:auto;-webkit-hyphens:auto}
   .peta details:not([data-c="0"]) .cnt::after{content:"▾";content:"▾" / "";display:inline-block;margin-left:.4em;transition:rotate .2s}
   .peta details[open] .cnt::after{rotate:180deg}
   @media (prefers-reduced-motion:reduce){.peta .cnt::after{transition:none}}
@@ -433,18 +438,18 @@
     <details class="group" id="grp-ujian-sumatif-2">
       <summary class="eyebrow">Ujian Sumatif 2 <span class="gchev" aria-hidden="true"></span><span class="ghint">buka</span></summary>
       <h2>Soal <em>Sumatif 2</em></h2>
-      <p class="sub">Soal sumatif 2 Modul Kardiovaskular tahun 2018 sampai 2023. Ketuk satu pilihan: jawabanmu langsung dikoreksi (hijau benar, merah salah) dan pembahasannya muncul bersama slide kuliah K9–K19 yang mendukung. Skor tersimpan di perangkat ini.</p>
+      <p class="sub">Soal sumatif 2 Modul Kardiovaskular tahun 2018 sampai 2023. Ketuk satu pilihan: jawabanmu langsung dikoreksi (hijau benar, merah salah) dan pembahasannya muncul bersama slide kuliah K9–K19 yang mendukung. Skor tersimpan di perangkat ini. Soal yang keluar lebih dari sekali, baik sama persis maupun inti konsep dan jawabannya sama, hanya ditampilkan sekali dengan label <b>Keluar n×</b>; versi yang jawabannya berbeda tetap ditampilkan.</p>
       <p class="latihan-go"><a href="latihan.html#sumatif-2">Mode latihan berwaktu · 30 menit →</a></p>
       <div class="acc-list" id="exam-list-2"></div>
     </details>
     <details class="group" id="grp-ujian-sumatif-2-formatif">
       <summary class="eyebrow">Ujian Sumatif 2 + Formatif <span class="gchev" aria-hidden="true"></span><span class="ghint">buka</span></summary>
       <h2>Formatif 2 <em>2024</em></h2>
-      <p class="sub">Daftar 105 soal Ujian Formatif 2 Modul Kardiovaskular tahun 2024 sesuai nomornya, semuanya pernyataan Benar/Salah. Kunci tiap soal ditulis di sampingnya: <span style="color:#166534;font-weight:700">True</span> berwarna hijau dan <span style="color:#b91c1c;font-weight:700">False</span> berwarna merah, sesuai kunci di halaman review EMAS. Ketuk satu soal untuk membuka pembahasannya beserta sumbernya (slide kuliah, pedoman, jurnal, dan buku teks), lalu soal Sumatif tahun 2023–2018 yang sama atau satu konsep untuk langsung dikerjakan.</p>
+      <p class="sub">Daftar 105 soal Ujian Formatif 2 Modul Kardiovaskular tahun 2024 sesuai nomornya, semuanya pernyataan Benar/Salah. Kunci tiap soal ditulis di sampingnya: <span style="color:#166534;font-weight:700">True</span> berwarna hijau dan <span style="color:#b91c1c;font-weight:700">False</span> berwarna merah, sesuai kunci di halaman review EMAS. Ketuk satu soal untuk membuka pembahasannya beserta sumbernya (slide kuliah, pedoman, jurnal, dan buku teks), lalu soal Sumatif tahun 2023–2018 yang sama atau satu konsep untuk langsung dikerjakan. Soal sumatif yang keluar di beberapa tahun hanya ditampilkan sekali, dengan daftar tahun kemunculannya. Soal yang inti konsepnya juga keluar di Formatif 2023 diberi label nomornya; versi 2023 yang kuncinya sama tidak ditampilkan lagi di daftar Formatif 2023 di bawah.</p>
       <div class="peta-bar"><select id="peta2f24-flt" aria-label="Saring"><option value="all">Semua soal Formatif 2 2024</option><option value="ada">Formatif 2 2024 yang keluar di sumatif</option><option value="tidak">Formatif 2 2024 yang belum pernah keluar</option></select><span id="peta2f24-sum" role="status"></span></div>
       <div id="peta-2f24" class="peta"></div>
       <h2>Formatif 2023 &amp; <em>soal sumatif sekonsep</em></h2>
-      <p class="sub">Daftar 85 soal formatif Sumatif 2 tahun 2023 sesuai nomornya. Di bawah setiap soal formatif tertulis berapa soal Sumatif 2 (2023–2018) yang sama atau satu konsep dengannya, beserta soal-soalnya. Ketuk satu soal formatif untuk membuka soal-soal sumatifnya dan langsung kerjakan di situ: jawabanmu dikoreksi otomatis dan pembahasannya muncul di bawah soal.</p>
+      <p class="sub">Daftar soal formatif Sumatif 2 tahun 2023 sesuai nomornya; soal yang sama atau satu konsep dengan Formatif 2 2024 dan kuncinya sama hanya ditampilkan di daftar Formatif 2 2024 di atas. Di bawah setiap soal formatif tertulis berapa soal Sumatif 2 (2023–2018) yang sama atau satu konsep dengannya, beserta soal-soalnya; soal yang keluar berulang hanya ditampilkan sekali. Ketuk satu soal formatif untuk membuka soal-soal sumatifnya dan langsung kerjakan di situ: jawabanmu dikoreksi otomatis dan pembahasannya muncul di bawah soal.</p>
       <p class="latihan-go"><a href="latihan.html#sumatif-2">Mode latihan berwaktu · 30 menit →</a></p>
       <div class="peta-bar"><select id="peta-flt" aria-label="Saring"><option value="all">Semua soal Formatif 2023</option><option value="ada">Formatif 2023 yang keluar di sumatif</option><option value="tidak">Formatif 2023 yang belum pernah keluar</option></select><span id="peta-sum" role="status"></span></div>
       <div id="peta-2f" class="peta"></div>
@@ -834,7 +839,7 @@ if (!('popover' in HTMLElement.prototype)) {
           <span class="info">
             <span class="code">${esc(set.code)} · ${x.year}</span>
             <strong>${esc(x.label)}</strong>
-            <span class="meta">${x.q.length} soal · <span class="sc-${x.id}"></span></span>
+            <span class="meta">${x.q.filter(q => !q.rp).length} soal${x.q.some(q => q.rp) ? ` · ${x.q.filter(q => q.rp).length} ulangan disembunyikan` : ''} · <span class="sc-${x.id}"></span></span>
           </span>
           <span class="chev" aria-hidden="true"></span>
         </summary>
@@ -990,10 +995,21 @@ if (!('popover' in HTMLElement.prototype)) {
     const fc = art.querySelector('.opts button, .isi input, .esai textarea'); if (fc) fc.focus({preventScroll:true});
     say('Soal ' + n + ' dikosongkan, silakan jawab lagi');
   });
+  // soal ulangan (q.rp: sama dengan soal lain, jawaban sama) tidak dihitung: setiap soal cukup tampil sekali
   function scoreOf(x){
     const st = store.get('lm-' + x.id); let ok = 0, done = 0;
-    x.q.forEach(q => { const c = st[q.n]; if (c && c !== 'peek' && c !== 'R' && q.ans !== '-') { done++; if (isRight(q, c)) ok++; } });
-    return {ok, done, total: x.q.filter(q => q.ans !== '-').length};
+    x.q.forEach(q => { if (q.rp) return; const c = st[q.n]; if (c && c !== 'peek' && c !== 'R' && q.ans !== '-') { done++; if (isRight(q, c)) ok++; } });
+    return {ok, done, total: x.q.filter(q => q.ans !== '-' && !q.rp).length};
+  }
+  const kmLbl = (id, n, cur) => `${id.slice(0, 2) === cur ? '' : 'Sumatif ' + id[1] + ' '}${id.slice(3)} no. ${n}`;
+  // baris info kemunculan: kl = semua kemunculan, bd = versi dengan jawaban berbeda, rp = ulangan dari
+  function klHtml(q, x){
+    const cur = x.id.slice(0, 2), self = z => z[0] === x.id && z[1] === q.n;
+    let h = '';
+    if (q.rp) h += `<p class="klx">Sama dengan ${kmLbl(q.rp[0], q.rp[1], cur)} (jawaban sama). Soal ini ditampilkan di sana; di sini hanya muncul bila saringan <i>Termasuk soal ulangan</i> dipilih.</p>`;
+    if (q.kl) h += `<p class="klx">Juga keluar di ${q.kl.filter(z => !self(z)).map(z => kmLbl(z[0], z[1], cur)).join(' · ')}.</p>`;
+    if (q.bd) h += `<p class="klx bd">Versi lain yang jawabannya berbeda: ${q.bd.map(z => kmLbl(z[0], z[1], cur)).join(' · ')}.</p>`;
+    return h;
   }
   function updateMeta(x){
     const s = scoreOf(x), t = s.done ? `skor ${s.ok}/${s.done} dijawab` : 'belum dikerjakan';
@@ -1104,8 +1120,9 @@ if (!('popover' in HTMLElement.prototype)) {
     body.dataset.ready = '1'; setTimeout(() => lazy(body));
     const x = EXAMS.find(e => e.id === det.dataset.exam), P = x.id + '-q-';
     const qs = x.q.map(q => `
-      <article class="q" id="${P}${q.n}" data-n="${q.n}">
-        <div class="qh"><span class="qn">Soal ${q.n}${q.sec ? ' · ' + esc(q.sec) : ''}</span><span class="st">belum dijawab</span><button type="button" class="qreset" hidden>Ulangi soal<span class="sr-only"> ini</span></button></div>
+      <article class="q${q.rp ? ' ul hide' : ''}" id="${P}${q.n}" data-n="${q.n}">
+        <div class="qh"><span class="qn">Soal ${q.n}${q.sec ? ' · ' + esc(q.sec) : ''}</span>${q.kl ? `<span class="kl">Keluar ${q.kl.length}×</span>` : ''}<span class="st">belum dijawab</span><button type="button" class="qreset" hidden>Ulangi soal<span class="sr-only"> ini</span></button></div>
+        ${klHtml(q, x)}
         <div class="qs">${q.s.includes('<table') ? q.s : esc(q.s)}</div>
         ${q.img.map(src => qimg(src, q.n)).join('')}
         ${q.type === 'esai' ? `<div class="esai"><textarea rows="2" placeholder="Tulis jawabanmu dulu (opsional), lalu buka pembahasan…" aria-label="Jawabanmu"></textarea><button class="reveal" type="button">Lihat jawaban &amp; pembahasan</button></div>` : q.type === 'isian' ? `<form class="isi"><input type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Ketik nama struktur…" aria-label="Jawaban"><button type="submit">Periksa</button></form>` : `<ol class="opts" role="list">${Object.entries(q.o).map(([k, t]) => `<li><button type="button" data-k="${k}"><span class="k">${k}</span><span>${esc(t)}</span></button></li>`).join('')}</ol>`}
@@ -1114,19 +1131,20 @@ if (!('popover' in HTMLElement.prototype)) {
       </article>`).join('');
     const rows = x.q.map(q => `<tr><td><a href="#${P}${q.n}" data-jump="${q.n}">${q.n}</a></td><td>${q.type === 'isian' ? esc(q.answer) : q.type === 'esai' ? esc(q.answer.length > 70 ? q.answer.slice(0, 68) + '…' : q.answer) : q.ans === '-' ? '—' : q.ans.toUpperCase()}</td><td>${CONF[q.conf]}</td></tr>`);
     const chunk = []; for (let i = 0; i < rows.length; i += 20) chunk.push(`<table><thead><tr><th scope="col">No.</th><th scope="col">Jawaban</th><th scope="col">Keyakinan</th></tr></thead><tbody>${rows.slice(i, i + 20).join('')}</tbody></table>`);
-    const check = x.q.filter(q => q.conf !== 'T');
+    const check = x.q.filter(q => q.conf !== 'T'), nUl = x.q.filter(q => q.rp).length;
     const secs = [...new Set(x.q.map(q => q.sec).filter(Boolean))];
     body.innerHTML = `
       <div class="bar">
-        <select class="jump" aria-label="Lompat ke soal"><option value="">Lompat ke soal…</option>${x.q.map(q => `<option value="${q.n}">Soal ${q.n}</option>`).join('')}</select>
+        <select class="jump" aria-label="Lompat ke soal"><option value="">Lompat ke soal…</option>${x.q.map(q => `<option value="${q.n}">Soal ${q.n}${q.rp ? ' (ulangan)' : ''}</option>`).join('')}</select>
         <select class="flt" aria-label="Saring soal">
-          <option value="all">Semua soal</option><option value="todo">Belum dijawab</option><option value="wrong">Yang salah</option><option value="check">Keyakinan sedang/rendah</option>
+          <option value="all">Semua soal</option>${nUl ? `<option value="ul">Termasuk soal ulangan (+${nUl})</option>` : ''}<option value="todo">Belum dijawab</option><option value="wrong">Yang salah</option><option value="check">Keyakinan sedang/rendah</option>
         </select>
         ${secs.length > 1 ? `<select class="sec" aria-label="Saring bagian"><option value="">Semua bagian</option>${secs.map(z => `<option>${esc(z)}</option>`).join('')}</select>` : ''}
         <span class="score"></span>
         <button type="button" class="reset">Ulangi dari awal</button>
         <button class="close-acc" type="button">Tutup<span class="sr-only"> ${esc(x.label)}</span> <span aria-hidden="true">▲</span></button>
       </div>
+      ${nUl ? `<p class="ulinfo">${nUl} soal di ${esc(x.label)} sudah keluar di nomor atau tahun lain dengan jawaban yang sama, jadi disembunyikan supaya setiap soal cukup tampil sekali (soal yang tampil diberi label <b>Keluar n×</b>). Soal yang jawabannya berbeda tetap ditampilkan. Pilih <i>Termasuk soal ulangan</i> di saringan untuk memunculkan semuanya.</p>` : ''}
       <div class="qz">${qs}</div>
       <details class="keytbl"><summary>Tabel kunci jawaban (${x.q.length} soal)</summary><div class="kwrap cols">${chunk.join('')}</div></details>
       <details class="keytbl"><summary>Perlu dicek ulang ke sumber (${check.length} soal)</summary><div class="kwrap"><ul>${check.map(q => `<li><a href="#${P}${q.n}" data-jump="${q.n}">No. ${q.n}</a> — keyakinan ${CONF[q.conf].toLowerCase()}${q.key && q.key !== q.ans ? '; berbeda dengan kunci file' : ''}</li>`).join('')}</ul></div></details>
@@ -1160,12 +1178,13 @@ if (!('popover' in HTMLElement.prototype)) {
       body.querySelectorAll('.q').forEach(art => {
         const q = x.q.find(z => z.n === +art.dataset.n), c = st[q.n];
         const sv = secSel ? secSel.value : '';
-        const show = (v === 'all' || (v === 'todo' && !c) || (v === 'wrong' && c && c !== 'peek' && c !== 'R' && q.ans !== '-' && !isRight(q, c)) || (v === 'check' && q.conf !== 'T')) && (!sv || q.sec === sv);
+        const show = (v === 'all' || v === 'ul' || (v === 'todo' && !c) || (v === 'wrong' && c && c !== 'peek' && c !== 'R' && q.ans !== '-' && !isRight(q, c)) || (v === 'check' && q.conf !== 'T')) && (!sv || q.sec === sv) && (v === 'ul' || !q.rp);
         art.classList.toggle('hide', !show);
       });
     }
     flt.addEventListener('change', applyFilter);
-    const goto = n => { const el = document.getElementById(P + n); if (!el) return; if (el.classList.contains('hide')) { flt.value = 'all'; if (secSel) secSel.value = ''; applyFilter(); } el.scrollIntoView({behavior:smooth()}); };
+    applyFilter();
+    const goto = n => { const el = document.getElementById(P + n); if (!el) return; if (el.classList.contains('hide')) { flt.value = el.classList.contains('ul') ? 'ul' : 'all'; if (secSel) secSel.value = ''; applyFilter(); } el.scrollIntoView({behavior:smooth()}); };
     body.querySelector('.jump').addEventListener('change', ev => { if (ev.target.value) goto(ev.target.value); ev.target.value = ''; });
     body.querySelectorAll('[data-jump]').forEach(a => a.addEventListener('click', ev => { ev.preventDefault(); goto(a.dataset.jump); }));
     body.querySelector('.reset').addEventListener('click', async () => {
@@ -1186,8 +1205,11 @@ if (!('popover' in HTMLElement.prototype)) {
       if (EXAMS.find(e => e.id === location.hash.slice(1))) show();
     }).catch(() => { document.getElementById(set.list).innerHTML = '<p class="empty">Soal gagal dimuat. Coba muat ulang halaman.</p>'; }));
   // peta formatif -> sumatif
-  fetch('peta2f.json').then(r => r.json()).then(P => {
+  fetch('peta2f.json').then(r => r.json()).then(P0 => {
+    // soal formatif 2023 yang sama/satu konsep dengan Formatif 2 2024 dan kuncinya sama cukup tampil sekali (di daftar 2024)
+    const dupF = P0.filter(f => f.f24 && f.f24[2] === 'sama'), P = P0.filter(f => !dupF.includes(f));
     const box = document.getElementById('peta-2f'), flt = document.getElementById('peta-flt');
+    if (dupF.length) box.insertAdjacentHTML('beforebegin', `<p class="pnote">${dupF.length} soal Formatif 2023 (no. ${dupF.map(f => f.n).join(', ')}) sama atau satu konsep dengan soal Formatif 2 2024 dan kuncinya sama, jadi hanya ditampilkan sekali di daftar Formatif 2 2024 di atas.</p>`);
     const tot = P.reduce((a, f) => a + f.m.length, 0), ada = P.filter(f => f.m.length).length;
     const sum = document.getElementById('peta-sum'), base = `${ada} dari ${P.length} soal formatif 2023 keluar di sumatif · total ${tot} soal sumatif`;
     sum.textContent = base;
@@ -1195,7 +1217,7 @@ if (!('popover' in HTMLElement.prototype)) {
     box.innerHTML = P.map(f => `
       <details data-c="${f.m.length}" data-f="${f.n}">
         <summary>
-          <span class="ph"><b>Formatif 2023 no. ${f.n}</b><span>${esc(f.code)}</span><span class="kf ${f.k === 'B' ? '' : 's'}">Kunci: ${f.k === 'B' ? 'Benar' : 'Salah'}</span><span class="cnt ${f.m.length ? '' : 'zero'}">${f.m.length} soal sumatif sama/1 konsep</span><span class="pp"></span></span>
+          <span class="ph"><b>Formatif 2023 no. ${f.n}</b><span>${esc(f.code)}</span><span class="kf ${f.k === 'B' ? '' : 's'}">Kunci: ${f.k === 'B' ? 'Benar' : 'Salah'}</span>${f.f24 ? `<span class="k1n">mirip Formatif 2 2024 no. ${f.f24[0]}, kuncinya berbeda</span>` : ''}<span class="cnt ${f.m.length ? '' : 'zero'}">${f.m.length} soal sumatif sama/1 konsep</span><span class="pp"></span></span>
           <span class="ps">${esc(f.s)}</span>
         </summary>
         ${f.m.length ? `<div class="pq" data-f="${f.n}"></div>`
@@ -1215,7 +1237,8 @@ if (!('popover' in HTMLElement.prototype)) {
         const x = EXAMS.find(e => e.id === 's2-' + m.y), q = x && x.q.find(z => z.n === m.n);
         if (!q) return '';
         return `<article class="q" data-x="${x.id}" data-n="${q.n}">
-          <div class="qh"><span class="qn">${i + 1}/${f.m.length} · Sumatif 2 ${m.y} no. ${q.n}</span><span class="st">belum dijawab</span><button type="button" class="qreset" hidden>Ulangi soal<span class="sr-only"> ini</span></button></div>
+          <div class="qh"><span class="qn">${i + 1}/${f.m.length} · Sumatif 2 ${m.y} no. ${q.n}</span>${m.k ? `<span class="kl">Keluar ${m.k.length}×</span>` : ''}<span class="st">belum dijawab</span><button type="button" class="qreset" hidden>Ulangi soal<span class="sr-only"> ini</span></button></div>
+          ${klHtml({...q, kl: m.k || q.kl}, x)}
           <div class="qs">${q.s.includes('<table') ? q.s : esc(q.s)}</div>
           ${q.img.map(src => qimg(src, q.n)).join('')}
           ${q.type === 'isian' ? `<form class="isi"><input type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Ketik nama struktur…" aria-label="Jawaban"><button type="submit">Periksa</button></form>` : `<ol class="opts" role="list">${Object.entries(q.o).map(([k, t]) => `<li><button type="button" data-k="${k}"><span class="k">${k}</span><span>${esc(t)}</span></button></li>`).join('')}</ol>`}
@@ -1248,7 +1271,7 @@ if (!('popover' in HTMLElement.prototype)) {
     box.innerHTML = F.map(f => `
       <details data-c="${f.m.length}" data-f="${f.n}">
         <summary>
-          <span class="ph"><b>${nm} no. ${f.n}</b><span class="k1 ${f.k === 'T' ? 't' : 'f'}">${f.k === 'T' ? 'True' : 'False'}</span>${f.kn ? `<span class="k1n">(${esc(f.kn)})</span>` : ''}${f.dup ? `<span>sama dengan no. ${f.dup}</span>` : ''}${f.f23 ? `<span class="k1n">${f.f23[1] === 'sama' ? 'sama dengan' : 'mirip'} Formatif 2023 no. ${f.f23[0]}</span>` : ''}<span class="cnt ${f.m.length ? '' : 'zero'}">${f.m.length} soal sumatif sama/1 konsep</span><span class="pp"></span></span>
+          <span class="ph"><b>${nm} no. ${f.n}</b><span class="k1 ${f.k === 'T' ? 't' : 'f'}">${f.k === 'T' ? 'True' : 'False'}</span>${f.kn ? `<span class="k1n">(${esc(f.kn)})</span>` : ''}${f.dup ? `<span>sama dengan no. ${f.dup}</span>` : ''}${f.f23 ? `<span class="k1n">${f.f23[1] === 'sama' ? 'sama dengan' : 'mirip'} Formatif 2023 no. ${f.f23[0]}${f.f23[2] === 'beda' ? ', kuncinya berbeda' : ''}</span>` : ''}<span class="cnt ${f.m.length ? '' : 'zero'}">${f.m.length} soal sumatif sama/1 konsep</span><span class="pp"></span></span>
           <span class="ps">${esc(f.s)}</span>
         </summary>
         ${f.p ? `<div class="fpb" data-f="${f.n}"></div>` : ''}
@@ -1272,7 +1295,8 @@ if (!('popover' in HTMLElement.prototype)) {
         const x = EXAMS.find(e => e.id === m.x), q = x && x.q.find(z => z.n === m.n);
         if (!q) return '';
         return `<article class="q" data-x="${x.id}" data-n="${q.n}">
-          <div class="qh"><span class="qn">${i + 1}/${f.m.length} · ${lbl(x.id)} no. ${q.n}</span><span class="st">belum dijawab</span><button type="button" class="qreset" hidden>Ulangi soal<span class="sr-only"> ini</span></button></div>
+          <div class="qh"><span class="qn">${i + 1}/${f.m.length} · ${lbl(x.id)} no. ${q.n}</span>${m.k ? `<span class="kl">Keluar ${m.k.length}×</span>` : ''}<span class="st">belum dijawab</span><button type="button" class="qreset" hidden>Ulangi soal<span class="sr-only"> ini</span></button></div>
+          ${klHtml({...q, kl: m.k || q.kl}, x)}
           <div class="qs">${q.s.includes('<table') ? q.s : esc(q.s)}</div>
           ${q.img.map(src => qimg(src, q.n)).join('')}
           ${q.type === 'isian' ? `<form class="isi"><input type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Ketik nama struktur…" aria-label="Jawaban"><button type="submit">Periksa</button></form>` : `<ol class="opts" role="list">${Object.entries(q.o).map(([k, t]) => `<li><button type="button" data-k="${k}"><span class="k">${k}</span><span>${esc(t)}</span></button></li>`).join('')}</ol>`}
@@ -1293,7 +1317,7 @@ if (!('popover' in HTMLElement.prototype)) {
   }).catch(() => { document.getElementById(boxId).innerHTML = '<p class="empty">Daftar gagal dimuat. Coba muat ulang halaman.</p>'; });
   petaF('formatif1.json?v=3', 'peta-1f', 'peta1-flt', 'peta1-sum', 'Formatif 1 2026');
   petaF('formatif-farmako.json?v=1', 'peta-ff', 'petaff-flt', 'petaff-sum', 'Formatif Farmako 2026');
-  petaF('formatif2-2024.json?v=1', 'peta-2f24', 'peta2f24-flt', 'peta2f24-sum', 'Formatif 2 2024');
+  petaF('formatif2-2024.json?v=2', 'peta-2f24', 'peta2f24-flt', 'peta2f24-sum', 'Formatif 2 2024');
   window.addEventListener('hashchange', show);
   // Skip link: pindahkan fokus tanpa mengubah hash (hash dipakai sebagai router halaman)
   document.querySelector('.skip').addEventListener('click', e => { e.preventDefault(); pageTitle.focus(); });
