@@ -482,7 +482,7 @@
     <details class="group" id="grp-sitasi-integrasi">
       <summary class="eyebrow">Sitasi Integrasi <span class="gchev" aria-hidden="true"></span><span class="ghint">buka</span></summary>
       <h2>Soal <em>praktikum integrasi</em></h2>
-      <p class="sub">Kumpulan soal ujian praktikum integrasi Modul Kardiovaskular tahun 2023 sampai 2018 (Histologi, Patologi Anatomi, Fisiologi, Patologi Klinik, Farmakologi). Jawaban disusun dari materi praktikum dan kuliah yang ada di web ini, dan slide pendukungnya ditampilkan di bawah pembahasan. Soal pilihan ganda langsung dikoreksi. Untuk soal isian, tulis jawabanmu, buka pembahasan, lalu nilai sendiri benar atau salah. Jawaban versi file sitasi asli tetap ditampilkan sebagai pembanding. Skor tersimpan di perangkat ini.</p>
+      <p class="sub">Kumpulan soal ujian praktikum integrasi Modul Kardiovaskular: paket terbaru yang disusun ulang dari kunci jawabannya, lalu tahun 2023 sampai 2018 (Histologi, Patologi Anatomi, Fisiologi, Patologi Klinik, Farmakologi). Jawaban disusun dari materi praktikum dan kuliah yang ada di web ini, dan slide pendukungnya ditampilkan di bawah pembahasan. Soal pilihan ganda langsung dikoreksi. Untuk soal isian, tulis jawabanmu, buka pembahasan, lalu nilai sendiri benar atau salah. Jawaban versi file sitasi asli tetap ditampilkan sebagai pembanding. Skor tersimpan di perangkat ini.</p>
       <p class="latihan-go"><a href="latihan.html#integrasi">Mode latihan berwaktu · 30 menit →</a></p>
       <div class="acc-list" id="exam-list-si"></div>
     </details>
@@ -1170,6 +1170,7 @@ if (!('popover' in HTMLElement.prototype)) {
         <button type="button" class="reset">Ulangi dari awal</button>
         <button class="close-acc" type="button">Tutup<span class="sr-only"> ${esc(x.label)}</span> <span aria-hidden="true">▲</span></button>
       </div>
+      ${x.info ? `<p class="ulinfo">${esc(x.info)}</p>` : ''}
       ${nUl ? `<p class="ulinfo">${nUl} soal di ${esc(x.label)} sudah keluar di nomor atau tahun lain dengan jawaban yang sama, jadi disembunyikan supaya setiap soal cukup tampil sekali (soal yang tampil diberi label <b>Keluar n×</b>). Soal yang jawabannya berbeda tetap ditampilkan. Pilih <i>Termasuk soal ulangan</i> di saringan untuk memunculkan semuanya.</p>` : ''}
       <div class="qz">${qs}</div>
       <details class="keytbl"><summary>Tabel kunci jawaban (${x.q.length} soal)</summary><div class="kwrap cols">${chunk.join('')}</div></details>

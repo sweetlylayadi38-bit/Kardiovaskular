@@ -6,7 +6,7 @@
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#0d0d0e">
 <title>Latihan Berwaktu · Langit Malam</title>
-<meta name="claude:search" content="Mode latihan ujian berwaktu untuk Modul Kardiovaskular: soal Ujian Sumatif 2 dan Formatif 2023, latihan spot Anatomi, dan Sitasi Integrasi 2018–2023. Pengguna memilih modul, filter, jumlah soal dan waktu (default 30 menit), mengerjakan dengan timer hitung mundur, lalu melihat skor dan pembahasan. Bertema gelap seperti langit malam, mirip simulasi CBT atau try out.">
+<meta name="claude:search" content="Mode latihan ujian berwaktu untuk Modul Kardiovaskular: soal Ujian Sumatif 2 dan Formatif 2023, latihan spot Anatomi, dan Sitasi Integrasi (paket terbaru dan 2018–2023). Pengguna memilih modul, filter, jumlah soal dan waktu (default 30 menit), mengerjakan dengan timer hitung mundur, lalu melihat skor dan pembahasan. Bertema gelap seperti langit malam, mirip simulasi CBT atau try out.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Karla:wght@300;400;600&display=swap" rel="stylesheet">
@@ -312,8 +312,8 @@ const MODS = {
     split: [['isian', 'Spot anatomi']]
   },
   'integrasi': {
-    name: 'Integrasi', key: 'lat-si-sesi', back: 'index.html#sumatif-integrasi', order: 'Per tahun, 2023 → 2018',
-    intro: 'Soal Sitasi Integrasi 2023 sampai 2018 (Histologi, Patologi Anatomi, Fisiologi, Patologi Klinik, Farmakologi). Pilihan ganda dikoreksi otomatis. Untuk soal esai, tulis jawabanmu; setelah selesai, bandingkan dengan kunci lalu nilai sendiri benar atau salah.',
+    name: 'Integrasi', key: 'lat-si-sesi', back: 'index.html#sumatif-integrasi', order: 'Per tahun, terbaru → 2018',
+    intro: 'Soal Sitasi Integrasi: paket terbaru, lalu 2023 sampai 2018 (Histologi, Patologi Anatomi, Fisiologi, Patologi Klinik, Farmakologi). Pilihan ganda dikoreksi otomatis. Untuk soal esai, tulis jawabanmu; setelah selesai, bandingkan dengan kunci lalu nilai sendiri benar atau salah.',
     keys: 'Pintasan: A–E memilih, ← → pindah soal, R tandai ragu',
     files: ['sitasi.json'],
     build([S]) {
@@ -321,14 +321,14 @@ const MODS = {
       S.forEach(x => x.q.forEach(q => {
         const esai = q.type === 'esai';
         if (!esai && (!q.o || !q.o[q.ans])) return;
-        Q.push({id: x.id + '-' + q.n, kind: esai ? 'esai' : 'mc', g: {y: x.year, sec: q.sec, tp: esai ? 'esai' : 'mc'}, ord: [0, -x.year, q.n],
-          lab: `Sitasi Integrasi ${x.year} no. ${q.n}`, tag: (q.sec || '') + (esai ? ' · Esai' : ' · Pilihan ganda'),
+        Q.push({id: x.id + '-' + q.n, kind: esai ? 'esai' : 'mc', g: {y: x.year, sec: q.sec, tp: esai ? 'esai' : 'mc'}, ord: [0, -x.year || -9999, q.n],
+          lab: `${x.label} no. ${q.n}`, tag: (q.sec || '') + (esai ? ' · Esai' : ' · Pilihan ganda'),
           s: q.s, o: q.o, img: q.img || [], a: q.ans, ans: q.answer, kf: q.kf, key: q.key, c: q.conf, w: q.why, x: q.other, t: q.note});
       }));
       return Q;
     },
     groups: [
-      {id: 'y', label: 'Tahun', items: YEARS.map(y => [y, y])},
+      {id: 'y', label: 'Tahun', items: [['Baru', 'Terbaru'], ...YEARS.map(y => [y, y])]},
       {id: 'sec', label: 'Bagian', items: ['Histologi', 'Patologi Anatomi', 'Fisiologi', 'Patologi Klinik', 'Farmakologi'].map(s => [s, s])},
       {id: 'tp', label: 'Jenis soal', items: [['mc', 'Pilihan ganda', 'dikoreksi otomatis'], ['esai', 'Esai', 'nilai sendiri']]}
     ],
