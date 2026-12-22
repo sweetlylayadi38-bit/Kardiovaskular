@@ -254,6 +254,7 @@ const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt
 const ls = {get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}}, set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}, del(k){try{localStorage.removeItem(k)}catch(e){}}};
 const CONF = {T:'Tinggi', S:'Sedang', R:'Rendah'};
 const getJ = f => fetch(f).then(r => { if (!r.ok) throw new Error(f); return r.json(); });
+// tahun Sitasi Integrasi; Sumatif 2 ditambah 2024 di MODS
 const YEARS = ['2023','2022','2021','2020','2019','2018'];
 
 // Penilaian isian anatomi: sama persis dengan fungsi isRight di index.html
@@ -277,8 +278,8 @@ const isianOk = (q, text) => {
 // ---------- modul ----------
 const MODS = {
   'sumatif-2': {
-    name: 'Sumatif 2', key: 'lat-s2-sesi', back: 'index.html#sumatif-2', order: 'Per tahun, 2023 → 2018',
-    intro: 'Seluruh soal Ujian Sumatif 2 (2023 sampai 2018), bisa ditambah pernyataan Benar/Salah Formatif 2 2024 dan Formatif 2023. Soal yang keluar lebih dari sekali dengan jawaban sama hanya diambil sekali per sesi, termasuk soal Formatif 2023 yang sama dengan Formatif 2 2024 (yang dipakai versi 2024 bila keduanya dipilih). Jawaban baru dikoreksi setelah kamu selesai atau waktu habis, seperti ujian sungguhan.',
+    name: 'Sumatif 2', key: 'lat-s2-sesi', back: 'index.html#sumatif-2', order: 'Per tahun, 2024 → 2018',
+    intro: 'Seluruh soal Ujian Sumatif 2 (2024 sampai 2018), bisa ditambah pernyataan Benar/Salah Formatif 2 2024 dan Formatif 2023. Soal yang keluar lebih dari sekali dengan jawaban sama hanya diambil sekali per sesi, termasuk soal Formatif 2023 yang sama dengan Formatif 2 2024 (yang dipakai versi 2024 bila keduanya dipilih). Jawaban baru dikoreksi setelah kamu selesai atau waktu habis, seperti ujian sungguhan.',
     keys: 'Pintasan: A–E atau B/S memilih, J buka jawaban, ← → pindah soal, R tandai ragu',
     files: ['ujian2.json', 'peta2f.json', 'formatif2-2024.json?v=2'],
     build([U, P, F]) {
@@ -286,8 +287,8 @@ const MODS = {
       U.forEach(x => x.q.forEach(q => {
         if (q.ans && q.o && q.o[q.ans]) ansT[x.id + '-' + q.n] = q.o[q.ans];
         if (!q.ans || q.ans === '-' || !q.o || !q.o[q.ans]) return;
-        Q.push({id: x.id + '-' + q.n, h: q.rp ? q.rp.join('-') : x.id + '-' + q.n, kind: 'mc', g: {src: 's', y: x.year}, ord: [0, -x.year, q.n], lab: `Sumatif 2 ${x.year} no. ${q.n}`, tag: 'Pilihan ganda',
-          s: q.s, o: q.o, img: q.img || [], a: q.ans, c: q.conf, w: q.why, x: q.other, t: q.note});
+        Q.push({id: x.id + '-' + q.n, h: q.rp ? q.rp.join('-') : x.id + '-' + q.n, kind: 'mc', g: {src: 's', y: x.year}, ord: [0, -x.year, q.n], lab: `Sumatif 2 ${x.year} no. ${q.n}`, tag: 'Pilihan ganda' + (q.rk ? ' · Rekonstruksi' : ''),
+          s: q.s, o: q.o, img: q.img || [], a: q.ans, c: q.conf, w: q.why, x: q.other, t: q.note, r: q.r});
       }));
       // Formatif 2 2024: kunci True/False dipetakan ke Benar/Salah; konsep sumatifnya diambil dari jawaban soal yang ditautkan
       const pair = (o, nm) => o ? (o[2] === 'beda' ? `Mirip ${nm} no. ${o[0]}, kuncinya berbeda.` : `${o[1] === 'sama' ? 'Sama dengan' : 'Mirip'} ${nm} no. ${o[0]}, kuncinya sama.`) : '';
@@ -300,7 +301,7 @@ const MODS = {
     },
     groups: [
       {id: 'src', label: 'Sumber soal', items: [['s', 'Ujian Sumatif 2', 'pilihan ganda'], ['f4', 'Formatif 2 2024', 'Benar/Salah'], ['f', 'Formatif 2023', 'Benar/Salah']], def: ['s']},
-      {id: 'y', label: 'Tahun Sumatif 2', items: YEARS.map(y => [y, y]), only: s => s.src.includes('s')}
+      {id: 'y', label: 'Tahun Sumatif 2', items: ['2024', ...YEARS].map(y => [y, y]), only: s => s.src.includes('s')}
     ],
     split: [['mc', 'Pilihan ganda Sumatif 2'], ['b4', 'Benar/Salah Formatif 2 2024'], ['bs', 'Benar/Salah Formatif 2023']]
   },
@@ -554,6 +555,7 @@ function score(){
   $('r-stats').innerHTML = `<div class="ok"><b>${c.ok}</b><span>benar</span></div><div class="no"><b>${c.no}</b><span>salah</span></div><div><b>${c.nil}</b><span>kosong</span></div>${c.wt ? `<div class="wt"><b>${c.wt}</b><span>esai belum dinilai</span></div>` : ''}<div><b>${fmt(ses.used)}</b><span>waktu terpakai</span></div>`;
   $('r-split').textContent = M.split.filter(([k]) => part[k]).map(([k, l]) => `${l}: ${part[k][0]}/${part[k][1]} benar`).join(' · ') + (c.wt ? ` · Nilai sendiri ${c.wt} esai di bawah supaya skornya lengkap.` : '');
 }
+const refHtml = r => r && r.length ? `<div class="ref"><span class="lb">Sumber pustaka</span><ol>${r.map(x => `<li>${x.u ? `<a href="${esc(x.u)}" target="_blank" rel="noopener">${esc(x.t)}</a>` : esc(x.t)}</li>`).join('')}</ol></div>` : '';
 function ansHtml(r, live){
   const q = getQ(r), a = ses.ans[r], st = stat(r);
   const vdTxt = {ok: '✓ Benar', no: '✗ Salah', nil: '— Tidak dijawab', wt: '• Belum dinilai'}[st];
@@ -561,9 +563,9 @@ function ansHtml(r, live){
     (q.x ? `<p><span class="lb">${q.kind === 'isian' ? 'Catatan' : 'Pilihan lain salah karena'}</span>${esc(q.x)}</p>` : '') +
     (q.c ? `<p><span class="lb">Keyakinan kunci</span>${CONF[q.c] || '-'}</p>` : '') +
     (q.key && q.key !== q.a ? `<p class="note"><span class="lb">Kunci file sitasi</span>${esc(q.key.toUpperCase())} — berbeda dari pembahasan ini, lihat catatan</p>` : '') +
-    (q.t ? `<p class="note"><span class="lb">Catatan</span>${esc(q.t)}</p>` : '');
+    (q.t ? `<p class="note"><span class="lb">Catatan</span>${esc(q.t)}</p>` : '') + (q.kind === 'mc' ? refHtml(q.r) : '');
   if (q.kind === 'bs') return `<p class="vd ${st}">${vdTxt}${has(a) ? ` — kamu menjawab ${a === 'B' ? 'Benar' : 'Salah'}` : ''}</p>
-    <div class="why"><p><span class="lb">Kunci</span>${q.k === 'B' ? 'Benar' : 'Salah'}</p>${q.p ? `<p><span class="lb">Pembahasan</span>${esc(q.p)}</p>` : ''}${q.r && q.r.length ? `<div class="ref"><span class="lb">Sumber pustaka</span><ol>${q.r.map(x => `<li>${x.u ? `<a href="${esc(x.u)}" target="_blank" rel="noopener">${esc(x.t)}</a>` : esc(x.t)}</li>`).join('')}</ol></div>` : ''}${q.m.length ? `<p><span class="lb">Konsep yang sama di Sumatif 2</span>${q.m.map(esc).join(' · ')}</p>` : ''}${q.nt ? `<p><span class="lb">Formatif lain</span>${esc(q.nt)}</p>` : ''}</div>`;
+    <div class="why"><p><span class="lb">Kunci</span>${q.k === 'B' ? 'Benar' : 'Salah'}</p>${q.p ? `<p><span class="lb">Pembahasan</span>${esc(q.p)}</p>` : ''}${refHtml(q.r)}${q.m.length ? `<p><span class="lb">Konsep yang sama di Sumatif 2</span>${q.m.map(esc).join(' · ')}</p>` : ''}${q.nt ? `<p><span class="lb">Formatif lain</span>${esc(q.nt)}</p>` : ''}</div>`;
   let mid = '';
   if (q.kind === 'mc') mid = `${live ? '' : `<ol>${Object.entries(q.o).map(([k,t]) => `<li class="${k === q.a ? 'key' : k === a ? 'bad' : ''}"><b>${esc(k.toUpperCase())}.</b> ${esc(t)}</li>`).join('')}</ol>`}
     <p class="vd ${st}">${vdTxt}${st === 'no' ? ` — kamu memilih ${esc(a.toUpperCase())}` : ''}. Jawaban: ${esc(q.a.toUpperCase())}</p>`;

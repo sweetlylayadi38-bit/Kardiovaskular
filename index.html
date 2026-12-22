@@ -124,6 +124,7 @@
   .close-acc.bottom{display:block;width:100%;margin-top:1.4rem;padding:.9rem}
   /* Lecture view */
   .bar{position:sticky;top:var(--hdr);z-index:10;display:flex;flex-wrap:wrap;gap:.7rem;align-items:center;margin:1.6rem 0 2rem;padding:.8rem;background:rgba(248,247,243,.92);backdrop-filter:blur(8px);border:1px solid rgba(43,38,28,.09)}
+  .bar select{max-width:100%}
   .bar select,.bar input{background:var(--ash);border:1px solid var(--field);color:var(--moon);padding:.55rem .8rem;font:inherit;font-size:.9rem}
   .bar input{flex:1;min-width:180px}
   .bar select:focus-visible,.bar input:focus-visible{border-color:var(--moon)}
@@ -211,6 +212,7 @@
   .q .st{font-size:.68rem;letter-spacing:.12em;padding:.1rem .5rem;border:1px solid var(--smoke);color:var(--mist)}
   .q .st.ok{border-color:#389758;color:#18703a}.q .st.no{border-color:#d0604f;color:#b42318}
   .q .kl{font-size:.68rem;letter-spacing:.12em;padding:.1rem .5rem;background:var(--moon);color:var(--ash)}
+  .q .kl.rk{background:none;color:var(--mist);box-shadow:inset 0 0 0 1px var(--smoke)}
   .q .klx{font-size:.82rem;line-height:1.55;color:var(--mist);margin:-.25rem 0 .6rem;text-align:justify;hyphens:auto;-webkit-hyphens:auto}
   .q .klx.bd{color:#8a5a00}
   .ulinfo{font-size:.85rem;line-height:1.6;color:var(--mist);margin:0 0 .9rem;text-align:justify;hyphens:auto;-webkit-hyphens:auto}
@@ -340,10 +342,10 @@
   .q .res .kj.diff{color:#8a5a00}
   .peta .fpb{padding:0 .8rem .8rem}
   .peta .fpb .res{margin-top:0}
-  .fpb .fref ol{margin:.3rem 0 0;padding-left:1.3rem;display:grid;gap:.35rem}
-  .fpb .fref li{font-size:.88rem;line-height:1.6;text-align:justify;hyphens:auto;-webkit-hyphens:auto;overflow-wrap:anywhere}
-  .fpb .fref a{color:var(--moon);text-decoration:underline;text-decoration-color:var(--smoke);text-underline-offset:2px}
-  .fpb .fref a:hover{text-decoration-color:var(--moon)}
+  .fref ol{margin:.3rem 0 0;padding-left:1.3rem;display:grid;gap:.35rem}
+  .fref li{font-size:.88rem;line-height:1.6;text-align:justify;hyphens:auto;-webkit-hyphens:auto;overflow-wrap:anywhere}
+  .fref a{color:var(--moon);text-decoration:underline;text-decoration-color:var(--smoke);text-underline-offset:2px}
+  .fref a:hover{text-decoration-color:var(--moon)}
   .peta .fpq-h{margin:.9rem 0 0;color:var(--mist);font-size:.72rem;letter-spacing:.18em;text-transform:uppercase}
   .bar .score{font-size:.85rem;color:var(--moon);letter-spacing:.04em}
   .bar button{background:none;border:1px solid var(--smoke);color:var(--moon);padding:.55rem .9rem;font:inherit;font-size:.82rem;cursor:pointer}
@@ -452,7 +454,7 @@
     <details class="group" id="grp-ujian-sumatif-2">
       <summary class="eyebrow">Ujian Sumatif 2 <span class="gchev" aria-hidden="true"></span><span class="ghint">buka</span></summary>
       <h2>Soal <em>Sumatif 2</em></h2>
-      <p class="sub">Soal sumatif 2 Modul Kardiovaskular tahun 2018 sampai 2023. Ketuk satu pilihan: jawabanmu langsung dikoreksi (hijau benar, merah salah) dan pembahasannya muncul bersama slide kuliah K9–K19 yang mendukung. Skor tersimpan di perangkat ini. Soal yang keluar lebih dari sekali, baik sama persis maupun inti konsep dan jawabannya sama, hanya ditampilkan sekali dengan label <b>Keluar n×</b>; versi yang jawabannya berbeda tetap ditampilkan.</p>
+      <p class="sub">Soal sumatif 2 Modul Kardiovaskular tahun 2018 sampai 2024. Paket 2024 berasal dari file rekap dan setiap kuncinya dilengkapi sumber (slide kuliah, pedoman, jurnal). Ketuk satu pilihan: jawabanmu langsung dikoreksi (hijau benar, merah salah) dan pembahasannya muncul bersama slide kuliah K9–K19 yang mendukung. Skor tersimpan di perangkat ini. Soal yang keluar lebih dari sekali, baik sama persis maupun inti konsep dan jawabannya sama, hanya ditampilkan sekali dengan label <b>Keluar n×</b>; versi yang jawabannya berbeda tetap ditampilkan.</p>
       <p class="latihan-go"><a href="latihan.html#sumatif-2">Mode latihan berwaktu · 30 menit →</a></p>
       <div class="acc-list" id="exam-list-2"></div>
     </details>
@@ -1113,8 +1115,11 @@ if (!('popover' in HTMLElement.prototype)) {
       `<p><span class="lb">Pilihan lain salah karena</span>${otherHtml(q.other)}</p>` +
       (q.jb ? `<p class="jb"><span class="lb">Letak jebakan</span>${esc(q.jb)}</p>` : '') +
       `<p><span class="lb">Keyakinan</span>${CONF[q.conf]}</p>` + kj +
-      (q.note ? `<p class="note"><span class="lb">Catatan</span>${esc(q.note)}</p>` : '') + supHtml(q);
+      (q.note ? `<p class="note"><span class="lb">Catatan</span>${esc(q.note)}</p>` : '') +
+      (q.mk ? `<p><span class="lb">Konsep serupa pernah keluar</span>${q.mk.map(z => kmLbl(z[0], z[1], x.id.slice(0, 2))).join(' · ')}</p>` : '') + refHtml(q.r) + supHtml(q);
   }
+  // daftar sumber pustaka: r = [{t: sitasi, u: tautan}]
+  const refHtml = r => r && r.length ? `<div class="fref"><span class="lb">Sumber pustaka</span><ol>${r.map(z => `<li>${z.u ? `<a href="${esc(z.u)}" target="_blank" rel="noopener">${esc(z.t)}</a>` : esc(z.t)}</li>`).join('')}</ol></div>` : '';
   function supHtml(q){
     if (!q.sl || !q.sl.length) return '';
     const figs = q.sl.map(([id, n]) => {
@@ -1189,7 +1194,7 @@ if (!('popover' in HTMLElement.prototype)) {
     const x = EXAMS.find(e => e.id === det.dataset.exam), P = x.id + '-q-';
     const qs = x.q.map(q => `
       <article class="q${q.rp ? ' ul hide' : ''}" id="${P}${q.n}" data-n="${q.n}">
-        <div class="qh"><span class="qn">Soal ${q.n}${q.sec ? ' · ' + esc(q.sec) : ''}</span>${q.kl ? `<span class="kl">Keluar ${q.kl.length}×</span>` : ''}<span class="st">belum dijawab</span><button type="button" class="qreset" hidden>Ulangi soal<span class="sr-only"> ini</span></button></div>
+        <div class="qh"><span class="qn">Soal ${q.n}${q.sec ? ' · ' + esc(q.sec) : ''}</span>${q.kl ? `<span class="kl">Keluar ${q.kl.length}×</span>` : ''}${q.rk ? '<span class="kl rk">Rekonstruksi</span>' : ''}<span class="st">belum dijawab</span><button type="button" class="qreset" hidden>Ulangi soal<span class="sr-only"> ini</span></button></div>
         ${klHtml(q, x)}
         <div class="qs">${q.s.includes('<table') ? q.s : esc(q.s)}</div>
         ${q.img.map(src => qimg(src, q.n)).join('')}
@@ -1360,8 +1365,7 @@ if (!('popover' in HTMLElement.prototype)) {
   }).catch(() => { document.getElementById('peta-2f').innerHTML = '<p class="empty">Daftar gagal dimuat. Coba muat ulang halaman.</p>'; });
   // Formatif 1 2026 -> soal sumatif yang sama/satu konsep (kunci formatif: f.k = 'T'/'F')
   const fpbHtml = f => `<div class="res"><p><span class="lb">Pembahasan</span>${esc(f.p)}</p>` +
-    (f.r && f.r.length ? `<div class="fref"><span class="lb">Sumber pustaka</span><ol>${f.r.map(r => `<li>${r.u ? `<a href="${r.u}" target="_blank" rel="noopener">${esc(r.t)}</a>` : esc(r.t)}</li>`).join('')}</ol></div>` : '') +
-    supHtml(f) + `</div>` + (!f.lt && (f.mw || f.m).length ? `<p class="fpq-h">Soal sumatif yang sama atau satu konsep</p>` : '');
+    refHtml(f.r) + supHtml(f) + `</div>` + (!f.lt && (f.mw || f.m).length ? `<p class="fpq-h">Soal sumatif yang sama atau satu konsep</p>` : '');
   const petaF = (file, boxId, fltId, sumId, nm, once, lt) => Promise.all([getJSON(file), lt ? LTF : []]).then(([F, L]) => {
     const box = document.getElementById(boxId), flt = document.getElementById(fltId);
     // once: soal sumatif yang sudah ditulis di soal formatif sebelumnya tidak ditulis ulang, cukup ditunjuk nomornya
