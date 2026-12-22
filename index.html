@@ -59,7 +59,7 @@
   header .site-menu[popover] a[aria-current="page"]{background:rgba(43,38,28,.06);box-shadow:inset 2px 0 0 var(--moon)}
   /* Lebar: menu tampil sebaris, tombol Menu disembunyikan */
   header.is-wide .menu-btn{display:none}
-  header.is-wide .site-menu{display:flex;gap:clamp(.8rem,2.5vw,2rem)}
+  header.is-wide .site-menu{display:flex;gap:clamp(.8rem,1.6vw,2rem)}
   header.is-measuring *{transition:none!important}
 
   main{position:relative;z-index:1}
@@ -224,6 +224,14 @@
   .q .isi button[aria-disabled="true"]{opacity:.4;cursor:default}
   .q figure.spot{border:1px solid var(--smoke);cursor:zoom-in;margin:0}
   .q figure img{width:100%;display:block;border:1px solid var(--smoke);background:#fff}
+  .q figure.ekg{max-width:880px;overflow-x:auto;border:1px solid var(--smoke);background:#fdf7f3}
+  .q figure.ekg button.zoom{min-width:560px}
+  .q figure.ekg img{border:0}
+  .q .geser{display:none;margin:.35rem 0 0;font-size:.76rem;color:var(--mist)}
+  @media (max-width:640px){.q .geser{display:block}}
+  .q.bs .opts{flex-direction:row;gap:.6rem}
+  .q.bs .opts li{flex:1}
+  .q .qs .qt{margin-bottom:.8rem}
   .qt{border-collapse:collapse;margin:.8rem 0 0;font-size:.9rem}
   .qt th,.qt td{border:1px solid var(--smoke);padding:.3rem .7rem;text-align:center}
   .q .opts{list-style:none;display:flex;flex-direction:column;gap:.45rem;margin-top:.9rem}
@@ -263,7 +271,7 @@
   .peta-bar .open-all[aria-pressed="true"]{background:var(--moon);color:var(--ink)}
   .q .peek{margin-top:.7rem;min-height:24px;background:none;border:none;color:var(--mist);font:inherit;font-size:.8rem;letter-spacing:.06em;text-decoration:underline;cursor:pointer;padding:0}
   .peta-bar{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;margin:1rem 0;color:var(--mist);font-size:.85rem}
-  .latihan-go{margin:1rem 0 1.4rem}
+  .latihan-go{margin:1rem 0 1.4rem;display:flex;flex-wrap:wrap;gap:.6rem}
   .latihan-go a{display:inline-flex;align-items:center;min-height:44px;padding:.6rem 1.1rem;background:var(--moon);color:var(--ink);text-decoration:none;font-weight:600;letter-spacing:.02em}
   .latihan-go a:hover{background:#45413a}
   /* panel progres & reset soal formatif */
@@ -314,7 +322,7 @@
   .peta .k1{font-weight:700;padding:.1rem .5rem;border:1px solid currentColor}.peta .k1.t{color:#166534}.peta .k1.f{color:#b91c1c}
   .peta .k1n{color:var(--mist);text-transform:none;letter-spacing:0}
   .peta .ps{text-align:justify;hyphens:auto;-webkit-hyphens:auto;font-size:.95rem}
-  .peta .pq{padding:0 .8rem .8rem;display:grid;gap:1rem}
+  .peta .pq{padding:0 .8rem .8rem;display:grid;grid-template-columns:minmax(0,1fr);gap:1rem}
   .peta .none{padding:0 1rem 1rem;color:var(--mist);font-size:.88rem;text-align:justify}
   .peta .mo{padding:0 1rem .9rem;color:var(--mist);font-size:.88rem;line-height:1.6;text-align:justify;hyphens:auto;-webkit-hyphens:auto}
   .pnote{font-size:.85rem;line-height:1.6;color:var(--mist);margin:.2rem 0 .8rem;text-align:justify;hyphens:auto;-webkit-hyphens:auto}
@@ -397,6 +405,7 @@
     <ul id="nav" class="site-menu" popover="auto">
       <li><a href="#sumatif-1">Sumatif 1</a></li>
       <li><a href="#sumatif-2">Sumatif 2</a></li>
+      <li><a href="#ekg-pjb">EKG &amp; PJB</a></li>
       <li><a href="#sumatif-anatomi">Sumatif Anatomi</a></li>
       <li><a href="#sumatif-integrasi">Sumatif Integrasi</a></li>
       <li><a href="rangkuman.html">Rangkuman</a></li>
@@ -451,7 +460,7 @@
       <summary class="eyebrow">Ujian Sumatif 2 + Formatif <span class="gchev" aria-hidden="true"></span><span class="ghint">buka</span></summary>
       <h2>Formatif 2 <em>2024</em></h2>
       <p class="sub">Daftar 105 soal Ujian Formatif 2 Modul Kardiovaskular tahun 2024 sesuai nomornya, semuanya pernyataan Benar/Salah. Kunci tiap soal ditulis di sampingnya: <span style="color:#166534;font-weight:700">True</span> berwarna hijau dan <span style="color:#b91c1c;font-weight:700">False</span> berwarna merah, sesuai kunci di halaman review EMAS. Ketuk satu soal untuk membuka pembahasannya beserta sumbernya (slide kuliah, pedoman, jurnal, dan buku teks), lalu soal Sumatif tahun 2023–2018 yang sama atau satu konsep untuk langsung dikerjakan. Soal sumatif yang keluar di beberapa tahun hanya ditampilkan sekali, dengan daftar tahun kemunculannya. Soal yang inti konsepnya juga keluar di Formatif 2023 diberi label nomornya; versi 2023 yang kuncinya sama tidak ditampilkan lagi di daftar Formatif 2023 di bawah. Soal sumatif yang sudah ditulis di satu soal formatif tidak ditulis ulang di soal formatif berikutnya; cukup ditunjuk nomornya. Soal formatif yang belum pernah keluar di sumatif diberi <b>soal latihan buatan</b> A–E bergaya sumatif, lengkap dengan letak jebakannya; ini bukan soal ujian asli.</p>
-      <p class="latihan-go"><a href="latihan.html#sumatif-2">Mode latihan berwaktu · 30 menit →</a></p>
+      <p class="latihan-go"><a href="latihan.html#sumatif-2">Mode latihan berwaktu · 30 menit →</a> <a href="#ekg-pjb">Latihan EKG &amp; PJB →</a></p>
       <div class="peta-bar"><select id="peta2f24-flt" aria-label="Saring"><option value="all">Semua soal Formatif 2 2024</option><option value="ada">Formatif 2 2024 yang keluar di sumatif</option><option value="tidak">Belum pernah keluar · soal latihan</option></select><span id="peta2f24-sum" role="status"></span></div>
       <div id="peta-2f24" class="peta"></div>
       <h2>Formatif 2023 &amp; <em>soal sumatif sekonsep</em></h2>
@@ -459,6 +468,29 @@
       <p class="latihan-go"><a href="latihan.html#sumatif-2">Mode latihan berwaktu · 30 menit →</a></p>
       <div class="peta-bar"><select id="peta-flt" aria-label="Saring"><option value="all">Semua soal Formatif 2023</option><option value="ada">Formatif 2023 yang keluar di sumatif</option><option value="tidak">Belum pernah keluar · soal latihan</option></select><span id="peta-sum" role="status"></span></div>
       <div id="peta-2f" class="peta"></div>
+    </details>
+  </section>
+  <section class="page" id="p-ekg-pjb">
+    <details class="group" id="grp-mt-ekg" open>
+      <summary class="eyebrow">Latihan EKG dan Aritmia <span class="gchev" aria-hidden="true"></span><span class="ghint">tutup</span></summary>
+      <h2>EKG dan <em>aritmia</em></h2>
+      <p class="sub">Setiap nomor berisi dua soal: satu pernyataan <b>Benar/Salah</b> seperti formatif, lalu satu soal <b>A–E</b> seperti sumatif. Sebagian besar soal A–E memakai rekaman EKG; ketuk gambarnya untuk memperbesar. Setelah dijawab, muncul alasan, kenapa pilihan lain salah, letak jebakan, dan halaman PDF Materi Formatif 2 yang mendukung. Semua soal di halaman ini soal latihan buatan, dan gambar EKG serta bunyi jantungnya gambar skematis, bukan rekaman pasien. Jawabanmu tersimpan di perangkat ini.</p>
+      <div class="peta-bar"><select id="mt-ekg-flt" aria-label="Saring"></select><span id="mt-ekg-sum" role="status"></span></div>
+      <div id="peta-mt-ekg" class="peta"></div>
+    </details>
+    <details class="group" id="grp-mt-pjb">
+      <summary class="eyebrow">Latihan Penyakit Jantung Bawaan <span class="gchev" aria-hidden="true"></span><span class="ghint">buka</span></summary>
+      <h2>ASD, VSD, PDA, <em>tetralogi Fallot</em></h2>
+      <p class="sub">Soal tentang ASD, VSD, PDA, Eisenmenger, tetralogi Fallot, PJB sianotik lain, skrining, dan gawat darurat PJB. Beberapa soal memakai rekaman bunyi jantung, EKG, atau tabel kateterisasi. Setiap nomor berisi satu pernyataan Benar/Salah dan satu soal A–E.</p>
+      <div class="peta-bar"><select id="mt-pjb-flt" aria-label="Saring"></select><span id="mt-pjb-sum" role="status"></span></div>
+      <div id="peta-mt-pjb" class="peta"></div>
+    </details>
+    <details class="group" id="grp-mt-lain">
+      <summary class="eyebrow">Latihan Materi Lain <span class="gchev" aria-hidden="true"></span><span class="ghint">buka</span></summary>
+      <h2>Koroner, gagal jantung, <em>dan lainnya</em></h2>
+      <p class="sub">Soal dari sisa materi PDF: penyakit koroner, gagal jantung dan syok, hipertensi, endokarditis, bantuan hidup, pencitraan, gizi, dan rehabilitasi. Setiap nomor berisi satu pernyataan Benar/Salah dan satu soal A–E.</p>
+      <div class="peta-bar"><select id="mt-lain-flt" aria-label="Saring"></select><span id="mt-lain-sum" role="status"></span></div>
+      <div id="peta-mt-lain" class="peta"></div>
     </details>
   </section>
   <section class="page" id="p-sumatif-anatomi">
@@ -517,8 +549,8 @@ if (!('popover' in HTMLElement.prototype)) {
   document.head.append(s);
 }
 (() => {
-  const pages = ['sumatif-1','sumatif-2','sumatif-anatomi','sumatif-integrasi'];
-  const labels = {'sumatif-1':'Sumatif 1','sumatif-2':'Sumatif 2','sumatif-anatomi':'Sumatif Anatomi','sumatif-integrasi':'Sumatif Integrasi'};
+  const pages = ['sumatif-1','sumatif-2','ekg-pjb','sumatif-anatomi','sumatif-integrasi'];
+  const labels = {'sumatif-1':'Sumatif 1','sumatif-2':'Sumatif 2','ekg-pjb':'Latihan EKG & PJB','sumatif-anatomi':'Sumatif Anatomi','sumatif-integrasi':'Sumatif Integrasi'};
   const menu = document.getElementById('nav'), header = document.querySelector('header');
   const pageTitle = document.getElementById('page-title'), annEl = document.getElementById('announce');
   // Hormati prefers-reduced-motion untuk scroll terprogram juga
@@ -528,7 +560,8 @@ if (!('popover' in HTMLElement.prototype)) {
   const sayResult = art => say((art.querySelector('.res .verdict') || art.querySelector('.st')).textContent);
   // :popover-open melempar error di peramban lama (polyfill memakai kelas .:popover-open)
   const menuOpen = () => { try { return menu.matches(':popover-open'); } catch (e) { return menu.classList.contains(':popover-open'); } };
-  let DATA = [{id:'spot', ar:'1100/620', title:'Gambar latihan spot', code:'SPOT', n:138, slides:[]}];
+  let DATA = [{id:'spot', ar:'1100/620', title:'Gambar latihan spot', code:'SPOT', n:138, slides:[]},
+              {id:'mt', ar:'960/540', title:'Materi Formatif 2 Kardiovaskular', code:'PDF', n:77, slides:[]}];
   const qimg = (src, n) => src.startsWith('spot|') ? `<figure class="spot"><button type="button" class="zoom" data-zoom="${src}" aria-label="Perbesar gambar soal ${n}">${sl(DATA[0], +src.split('|')[1])}</button></figure>` : `<figure><button type="button" class="zoom" data-img="${src}" aria-label="Perbesar gambar soal ${n}"><img src="${src}" alt="Gambar soal ${n}" loading="lazy"></button></figure>`;
 
   const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -988,7 +1021,7 @@ if (!('popover' in HTMLElement.prototype)) {
       say(on ? 'Semua jawaban ' + name + ' ditampilkan' : 'Jawaban ' + name + ' disembunyikan lagi');
     });
   }
-  function petaReset(box, bar, all, pairsOf, name){
+  function petaReset(box, bar, all, pairsOf, name, own){
     const panel = document.createElement('div'); panel.className = 'pprog';
     panel.innerHTML = `<div class="pt"><h3>Progres latihan ${name}</h3><span class="pct">0%<small>terjawab</small></span></div>
       <div class="pbar" aria-hidden="true"></div><div class="pleg" aria-live="off"></div>
@@ -997,15 +1030,15 @@ if (!('popover' in HTMLElement.prototype)) {
     const P = {box, all, pairsOf, panel}; PETAS.push(P);
     panel.querySelector('.peta-reset').addEventListener('click', async () => {
       const pr = all.flatMap(pairsOf);
-      if (!await ask(`Jawabanmu untuk ${pr.length} soal yang terhubung ke ${name} akan dihapus dari perangkat ini. Jawaban soal yang sama di daftar Ujian Sumatif ikut terhapus.`)) return;
+      if (!await ask(`Jawabanmu untuk ${pr.length} soal yang terhubung ke ${name} akan dihapus dari perangkat ini.${own ? '' : ' Jawaban soal yang sama di daftar Ujian Sumatif ikut terhapus.'}`)) return;
       const undo = snapPairs(pr); resetPairs(pr); say('Semua soal ' + name + ' dikosongkan');
       toast(`Semua soal ${name} dikosongkan.`, undo);
     });
     box.addEventListener('click', e => {
       const b = e.target.closest('.pq-reset'); if (!b || b.disabled) return;
       const f = all.find(z => z.n === +b.dataset.f), pr = pairsOf(f), undo = snapPairs(pr);
-      resetPairs(pr); say('Soal-soal formatif no. ' + f.n + ' dikosongkan');
-      toast(`Soal formatif no. ${f.n} dikosongkan.`, undo);
+      resetPairs(pr); say('Soal-soal no. ' + f.n + ' dikosongkan');
+      toast(`Soal no. ${f.n} dikosongkan.`, undo);
       const d = b.closest('details'), fc = d && d.querySelector('.pq article.q .opts button, .pq article.q input');
       if (b.closest('.pq-end') && d) d.querySelector('.pq-tool').scrollIntoView({block:'nearest', behavior:'smooth'});
       if (fc) fc.focus({preventScroll:true});
@@ -1021,7 +1054,7 @@ if (!('popover' in HTMLElement.prototype)) {
     repaintQ(x, n); updateMeta(x);
     const f = art.closest('.acc-body') && art.closest('.acc-body').querySelector('.flt'); if (f) f.dispatchEvent(new Event('change'));
     const fc = art.querySelector('.opts button, .isi input, .esai textarea'); if (fc) fc.focus({preventScroll:true});
-    say('Soal ' + n + ' dikosongkan, silakan jawab lagi');
+    say('Soal ' + (n > 1000 ? n - 1000 : n) + ' dikosongkan, silakan jawab lagi');
   });
   // soal ulangan (q.rp: sama dengan soal lain, jawaban sama) tidak dihitung: setiap soal cukup tampil sekali
   function scoreOf(x){
@@ -1060,6 +1093,10 @@ if (!('popover' in HTMLElement.prototype)) {
       let v = '';
       if (chosen && chosen !== 'peek') v = isRight(q, chosen) ? `<p class="verdict ok">✓ Benar.</p>` : `<p class="verdict no">✗ Salah — jawabanmu "${esc(chosen.slice(2))}". Jawaban yang benar: ${esc(q.answer)}.</p>`;
       return v + `<p class="hd"><b>No. ${q.n} — Jawaban: ${esc(q.answer)}</b></p><p><span class="lb">Alasan</span>${esc(q.why)}</p><p><span class="lb">Catatan</span>${esc(q.other)}</p>` + supHtml(q);
+    }
+    if (q.bs){
+      const v = chosen && chosen !== 'peek' ? (chosen === q.ans ? '<p class="verdict ok">✓ Tepat.</p>' : '<p class="verdict no">✗ Belum tepat.</p>') : '';
+      return v + `<p class="hd"><b>Pernyataan ini ${q.o[q.ans].toLowerCase()}.</b></p><p><span class="lb">Alasan</span>${esc(q.why)}</p>`;
     }
     const opt = q.ans === '-' ? null : q.o[q.ans];
     let v = '';
@@ -1389,6 +1426,59 @@ if (!('popover' in HTMLElement.prototype)) {
   petaF('formatif1.json?v=3', 'peta-1f', 'peta1-flt', 'peta1-sum', 'Formatif 1 2026');
   petaF('formatif-farmako.json?v=1', 'peta-ff', 'petaff-flt', 'petaff-sum', 'Formatif Farmako 2026');
   petaF('formatif2-2024.json?v=2', 'peta-2f24', 'peta2f24-flt', 'peta2f24-sum', 'Formatif 2 2024', true, 'lf-24');
+  // ===== halaman EKG & PJB: tiap nomor = 1 pernyataan Benar/Salah (n = 1000 + no) + 1 soal A–E (n = no), dari latihan-materi.json =====
+  const figM = (src, n) => { const e = !/\/(asd|vsd|pda)\.svg$/.test(src), a = `${e ? 'Rekaman EKG' : 'Rekaman bunyi jantung'} soal no. ${n}`;
+    return `<figure class="ekg"><button type="button" class="zoom" data-img="${src}" aria-label="Perbesar ${a}"><img src="${src}" alt="${a}" loading="lazy"></button></figure><p class="geser" aria-hidden="true">Geser gambar ke samping untuk melihat seluruh rekaman →</p>`; };
+  const artM = (x, q, no) => `<article class="q${q.bs ? ' bs' : ''}" data-x="${x.id}" data-n="${q.n}">
+      <div class="qh"><span class="qn">${q.bs ? '1/2 · Benar atau Salah' : '2/2 · Pilih satu jawaban A–E'}</span><span class="st">belum dijawab</span><button type="button" class="qreset" hidden>Ulangi soal<span class="sr-only"> ini</span></button></div>
+      <div class="qs">${q.s.includes('<table') ? q.s : esc(q.s)}</div>
+      ${q.img.map(src => figM(src, no)).join('')}
+      <ol class="opts" role="list">${Object.entries(q.o).map(([k, t]) => `<li><button type="button" data-k="${k}"><span class="k">${k}</span><span>${esc(t)}</span></button></li>`).join('')}</ol>
+      <button class="peek" type="button">Lihat jawaban &amp; pembahasan tanpa menjawab</button>
+      <div class="res" hidden></div>
+    </article>`;
+  function petaM(x){
+    const box = document.getElementById('peta-' + x.id), flt = document.getElementById(x.id + '-flt'), sum = document.getElementById(x.id + '-sum');
+    const F = x.q.filter(q => !q.bs).map(q => ({n: q.n, t: q.t, q, b: x.q.find(z => z.n === 1000 + q.n)}));
+    const pairsOf = f => [[x.id, 1000 + f.n], [x.id, f.n]], nImg = F.filter(f => f.q.img.length).length;
+    flt.innerHTML = '<option value="all">Semua soal</option><option value="todo">Belum selesai</option><option value="wrong">Ada yang salah</option>' + (nImg ? '<option value="img">Soal bergambar</option>' : '') +
+      '<optgroup label="Topik">' + x.topics.map(t => `<option value="t:${esc(t)}">${esc(t)}</option>`).join('') + '</optgroup>';
+    const base = `${F.length} nomor · ${F.length * 2} soal${nImg ? ` · ${nImg} nomor bergambar` : ''}`;
+    sum.textContent = base;
+    petaReset(box, flt.parentElement, F, pairsOf, x.label, true);
+    box.innerHTML = F.map(f => `
+      <details data-c="2" data-f="${f.n}">
+        <summary>
+          <span class="ph"><b>${esc(x.short)} no. ${f.n}</b><span>${esc(f.t)}</span><span class="cnt">1 B/S + 1 A–E${f.q.img.length ? ' bergambar' : ''}</span><span class="pp"></span></span>
+          <span class="ps">${esc(f.b.s)}</span>
+        </summary>
+        <div class="pq"></div>
+      </details>`).join('');
+    petaOpenAll(box, flt.parentElement, x.label);
+    flt.addEventListener('change', () => {
+      let n = 0; const v = flt.value, cache = {};
+      box.querySelectorAll(':scope > details').forEach(d => {
+        const f = F.find(z => z.n === +d.dataset.f), r = pairStats(pairsOf(f), cache);
+        const on = v === 'all' || (v === 'todo' && r.ok + r.no < r.tot) || (v === 'wrong' && r.no > 0) || (v === 'img' && f.q.img.length > 0) || v === 't:' + f.t;
+        d.hidden = !on; n += on; });
+      sum.textContent = v === 'all' ? base : `Menampilkan ${n} dari ${F.length} nomor`;
+    });
+    box.querySelectorAll(':scope > details').forEach(d => d.addEventListener('toggle', () => {
+      const w = d.querySelector('.pq'); if (!d.open || w.dataset.ready) return;
+      const f = F.find(z => z.n === +d.dataset.f); w.dataset.ready = '1';
+      w.innerHTML = pqTop(f) + artM(x, f.b, f.n) + artM(x, f.q, f.n);
+      schedPeta();
+      w.querySelectorAll('article.q').forEach(art => {
+        const q = x.q.find(z => z.n === +art.dataset.n), key = 'lm-' + x.id;
+        paintQ(x, art, q, store.get(key)[q.n]);
+        const pick = k => { const st = store.get(key); st[q.n] = k; store.set(key, st); paintQ(x, art, q, k); sayResult(art); };
+        art.querySelectorAll('.opts button').forEach(b => b.addEventListener('click', () => { if (b.getAttribute('aria-disabled') !== 'true') pick(b.dataset.k); }));
+        art.querySelector('.peek').addEventListener('click', () => pick('peek'));
+      });
+    }));
+  }
+  getJSON('latihan-materi.json?v=1').then(L => L.forEach(x => { EXAMS.push(x); petaM(x); }))
+    .catch(() => ['mt-ekg', 'mt-pjb', 'mt-lain'].forEach(id => { document.getElementById('peta-' + id).innerHTML = '<p class="empty">Soal gagal dimuat. Coba muat ulang halaman.</p>'; }));
   window.addEventListener('hashchange', show);
   // Skip link: pindahkan fokus tanpa mengubah hash (hash dipakai sebagai router halaman)
   document.querySelector('.skip').addEventListener('click', e => { e.preventDefault(); pageTitle.focus(); });
