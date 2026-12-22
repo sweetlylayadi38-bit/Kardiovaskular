@@ -338,6 +338,8 @@
   .bar .score{font-size:.85rem;color:var(--moon);letter-spacing:.04em}
   .bar button{background:none;border:1px solid var(--smoke);color:var(--moon);padding:.55rem .9rem;font:inherit;font-size:.82rem;cursor:pointer}
   .bar button:hover{border-color:var(--moon)}
+  .bar .ans-tg{border-color:var(--moon)}
+  .bar .ans-tg[aria-pressed="true"]{background:var(--moon);color:var(--ink)}
   .keytbl{margin-top:2rem;border:1px solid rgba(43,38,28,.1);background:var(--paper)}
   .keytbl>summary{cursor:pointer;padding:.8rem 1rem;font-size:.78rem;letter-spacing:.2em;text-transform:uppercase;color:var(--mist);list-style:none}
   .keytbl>summary::-webkit-details-marker{display:none}
@@ -1167,7 +1169,8 @@ if (!('popover' in HTMLElement.prototype)) {
         </select>
         ${secs.length > 1 ? `<select class="sec" aria-label="Saring bagian"><option value="">Semua bagian</option>${secs.map(z => `<option>${esc(z)}</option>`).join('')}</select>` : ''}
         <span class="score"></span>
-        <button type="button" class="reset">Ulangi dari awal</button>
+        <button type="button" class="ans-tg" aria-pressed="false">Buka semua jawaban</button>
+        <button type="button" class="reset redo-all">Ulangi dari awal</button>
         <button class="close-acc" type="button">Tutup<span class="sr-only"> ${esc(x.label)}</span> <span aria-hidden="true">▲</span></button>
       </div>
       ${x.info ? `<p class="ulinfo">${esc(x.info)}</p>` : ''}
@@ -1214,7 +1217,15 @@ if (!('popover' in HTMLElement.prototype)) {
     const goto = n => { const el = document.getElementById(P + n); if (!el) return; if (el.classList.contains('hide')) { flt.value = el.classList.contains('ul') ? 'ul' : 'all'; if (secSel) secSel.value = ''; applyFilter(); } el.scrollIntoView({behavior:smooth()}); };
     body.querySelector('.jump').addEventListener('change', ev => { if (ev.target.value) goto(ev.target.value); ev.target.value = ''; });
     body.querySelectorAll('[data-jump]').forEach(a => a.addEventListener('click', ev => { ev.preventDefault(); goto(a.dataset.jump); }));
-    body.querySelector('.reset').addEventListener('click', async () => {
+    // buka/sembunyikan kunci & pembahasan paket ini saja, tanpa mengubah jawaban tersimpan
+    const ansTg = body.querySelector('.ans-tg');
+    ansTg.addEventListener('click', () => {
+      const on = ansTg.getAttribute('aria-pressed') !== 'true', qz = body.querySelector('.qz'); st = store.get(key);
+      qz.classList.toggle('reveal-ans', on); ansTg.setAttribute('aria-pressed', on); ansTg.textContent = on ? 'Sembunyikan jawaban' : 'Buka semua jawaban';
+      qz.querySelectorAll('.q').forEach(art => { const q = x.q.find(z => z.n === +art.dataset.n); paintQ(x, art, q, st[q.n]); });
+      say((on ? 'Semua jawaban ' : 'Jawaban ') + x.label + (on ? ' ditampilkan' : ' disembunyikan lagi'));
+    });
+    body.querySelector('.redo-all').addEventListener('click', async () => {
       if (!await ask('Semua jawabanmu untuk ' + x.label + ' akan dihapus dari perangkat ini.')) return;
       st = {}; store.set(key, st); store.set(key + '-txt', {}); body.querySelectorAll('.esai textarea').forEach(t => t.value = '');
       body.querySelectorAll('.q').forEach(art => paintQ(x, art, x.q.find(z => z.n === +art.dataset.n), null));
